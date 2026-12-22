@@ -1,6 +1,6 @@
 ---
 name: universe-motion
-description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
+description: Create cinematic browser-based motion graphics (promos, openers, intros, bumpers, kinetic typography, and illustrated explainers in 16:9 or 9:16) with HTML, CSS, GSAP, and optionally Three.js. Use this skill when a user requests promotional video, opener, animated intro, motion graphics, bumper, kinetic typography, cinematic text animation, explainer, visual journalism, educational cartoon, or collage; when they provide a promo or explainer reference and want a web-based version; when they want a web animation to feel more cinematic than a slide presentation; when they want to render browser animation to MP4; or when they want a cartoon explainer built directly in After Effects through the Higgsfield bridge/MCP.
 license: MIT
 metadata:
   author: Azhari Universe
@@ -12,37 +12,26 @@ metadata:
 
 # Universe Motion — cinematic motion graphics for the web
 
-**Universe Motion v1.0.0 · maintained by Azhari Universe · MIT.** Riwayat perubahan di `CHANGELOG.md`;
-cara pasang di `README.md`.
+**Universe Motion v1.0.0 · maintained by Azhari Universe · MIT.** See `CHANGELOG.md` for revision history and `README.md` for setup instructions.
 
-Skill ini untuk AI coding agent apa pun (format Agent Skills terbuka).
-Isinya hukum dan resep untuk motion graphic yang bergerak seperti video, bukan
-presentasi — patuhi sebelum menulis kode.
+This skill is intended for any AI coding agent and follows the open Agent Skills format. It defines practical rules and production workflows for motion graphics that move like video—not presentation slides. Follow these instructions before writing code.
 
-## Prasyarat — hanya browser
+## Prerequisites — browser only
 
-Deliverable (`index.html`) hanya butuh browser modern + internet untuk CDN
-(GSAP, font). Python dan Node **opsional**, dipakai hanya untuk alat kerja:
-`scripts/serve.py` (server no-cache, cuma perlu bila memakai module lokal),
-puppeteer (snapshot/verifikasi otomatis, `scripts/export-frames.mjs` → MP4).
-Kalau user tidak punya keduanya: (1) tetap bangun satu-berkas, buka lewat
-klik dua kali; (2) verifikasi visual lewat `?debug=1` (panel scrub) dan
-screenshot manual per detik kunci; (3) MP4 lewat rekam layar (OBS / rekam
-tab browser) — jelaskan bahwa hasil rekam layar bisa drop frame, dan render
-frame-by-frame butuh Node. Jangan pernah membuat deliverable yang butuh
-`npm install` untuk DITONTON.
+The deliverable (`index.html`) requires only a modern browser and an internet connection for CDN assets such as GSAP and fonts. Python and Node.js are **optional** production tools: `scripts/serve.py` provides a no-cache server when local modules are used, while Puppeteer supports automated snapshots and frame-by-frame MP4 export through `scripts/export-frames.mjs`.
 
-**ffmpeg juga opsional.** Cek dulu (`ffmpeg -version`); bila tidak ada:
+If the user has neither Python nor Node.js: (1) still build a single-file deliverable that can be opened directly; (2) verify visuals with the `?debug=1` scrub panel and manual screenshots at key timestamps; and (3) offer screen recording (OBS or browser-tab recording) for MP4, explaining that screen recordings may drop frames and frame-accurate rendering requires Node.js. Never make `npm install` a requirement just to WATCH the deliverable.
 
-| Kebutuhan | Dengan ffmpeg | Tanpa ffmpeg |
+**FFmpeg is also optional.** Check first with `ffmpeg -version`. If it is unavailable:
+
+| Task | With FFmpeg | Without FFmpeg |
 |---|---|---|
-| Sinkron VO (batas kalimat/paragraf) | `silencedetect` | `scripts/vo-pauses.html` — buka di browser, pilih audio, salin `SEG`/`PARA`; hasilnya sama persis (Web Audio, tanpa instal) |
-| Durasi/format audio | `ffprobe` | angka `DUR` dari vo-pauses.html; browser memutar wav/mp3/m4a/ogg langsung |
-| Export MP4 | gabung PNG dari export-frames.mjs | tidak ada MP4 — tawarkan instal satu perintah (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) atau rekam layar |
-| Mempelajari video referensi (ekstrak frame) | `fps=` + `tile=` | minta user mengirim screenshot di detik kunci, atau buka videonya di browser dan potret pada detik tertentu |
+| Voice-over timing (sentence/paragraph boundaries) | `silencedetect` | Open `scripts/vo-pauses.html` in a browser, select the audio, and copy `SEG`/`PARA`; it uses Web Audio and requires no installation. |
+| Audio duration/format | `ffprobe` | Read the `DUR` value from `vo-pauses.html`; browsers can play WAV, MP3, M4A, and OGG directly. |
+| MP4 export | Combine PNG frames from `export-frames.mjs`. | MP4 export is unavailable; offer a one-command FFmpeg installation (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) or screen recording. |
+| Studying reference footage (frame extraction) | `fps=` + `tile=` | Ask the user for screenshots at key timestamps, or open the video in a browser and capture selected moments. |
 
-Tanpa ffmpeg alur explainer tetap lengkap sampai sinkron VO; hanya MP4 yang
-butuh instalasi.
+Without FFmpeg, the explainer workflow remains usable through voice-over synchronisation; only MP4 export requires installation.
 
 ## Player — tidak ada, autoplay, loop
 
