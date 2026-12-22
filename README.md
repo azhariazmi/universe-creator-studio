@@ -53,15 +53,20 @@ The modules are grouped in one Git repository, but they are **not forced into on
 ## Current progress
 
 - [x] Universe Motion source material is present under `apps/universe-motion/`.
-- [x] Universe Motion branding and several core reference documents have been localised.
-- [x] Universe Motion `references/kartun-panggung.md` translated into English.
-- [ ] Finish remaining Universe Motion reference localisation and integration audit.
-- [ ] Import and adapt Universe Film.
-- [ ] Import and adapt Universe Story.
-- [ ] Import and adapt Universe UGC Maker.
-- [ ] Import and adapt Universe StreamFlow.
+- [x] Universe Motion branding audit and multiple reference translations completed.
+- [ ] Finish `opener-konsep.md` and `techniques.md` localisation and final Motion audit.
+- [x] Universe Film skill, MIT licence, core references, templates and prompt checker imported.
+- [ ] Complete Universe Film asset import, English localisation and validation.
+- [x] Universe Story Electron/React/TypeScript source, package metadata and technical docs imported.
+- [ ] Restore Universe Story binary resources and pass typecheck/build/runtime checks.
+- [x] Universe UGC Maker server, database, routes, services, views and client code imported.
+- [ ] Restore UGC Maker binary images and validate the Node.js application.
+- [x] Universe StreamFlow server, models, services, utilities, views and Docker configuration imported.
+- [ ] Restore StreamFlow binary image assets and validate server/FFmpeg/Docker operation.
 - [ ] Build the Universe Creator Studio dashboard.
-- [ ] Run module-specific checks and document deployment.
+- [ ] Complete cross-module branding, licence, dependency and deployment audits.
+
+**Important:** an imported source tree is not the same as a tested release. Modules marked as imported above still have outstanding binary assets and/or runtime verification. See each module's README for its exact status.
 
 ## Source and attribution
 
