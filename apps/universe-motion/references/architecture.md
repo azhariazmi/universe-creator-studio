@@ -1,27 +1,25 @@
-# Arsitektur — struktur proyek dan alasannya
+# Architecture — project structure and rationale
 
-Tiap keputusan di sini pernah salah dulu sebelum benar. Bagian "kenapa"
-lebih penting daripada kodenya.
+Every decision here was wrong at least once before it became right. The “why” matters more than the code.
 
-## Struktur berkas
+## File structure
 
 ```
-proyek/
-├── index.html          markup semua adegan + filter SVG motion blur
-├── css/app.css         token warna, layout adegan, state awal tersembunyi
-├── js/three-scene.js   dunia WebGL ber-state (latar, partikel, ornamen, bloom)
-├── js/timeline.js      SATU-SATUNYA tempat waktu ditulis (GSAP master timeline)
-├── js/util.js          splitChars + blurTween (motion blur berarah)
-├── js/main.js          perekat: fit stage, loop render, panel kontrol
+project/
+├── index.html          markup for all scenes + SVG motion-blur filters
+├── css/app.css         colour tokens, scene layout, hidden initial states
+├── js/three-scene.js   state-driven WebGL world (background, particles, ornaments, bloom)
+├── js/timeline.js      the ONLY place where time is authored (GSAP master timeline)
+├── js/util.js          splitChars + blurTween (directional motion blur)
+├── js/main.js          glue: fit stage, render loop, control panel
 └── tools/
-    ├── serve.py        dev server Cache-Control: no-store
-    └── export-frames.mjs  render frame-by-frame (puppeteer)
+    ├── serve.py        dev server with Cache-Control: no-store
+    └── export-frames.mjs  frame-by-frame rendering (Puppeteer)
 ```
 
-Boleh dipadatkan jadi satu berkas (lihat `assets/starter-opener.html`) untuk
-prototipe; pecah ke struktur di atas begitu adegan > 3.
+For prototypes, this can be condensed into one file (see `assets/starter-opener.html`). Split it into the structure above once there are more than three scenes.
 
-## Panggung: 1920×1080 dipatok, lalu di-scale
+## Stage: fixed at 1920×1080, then scaled
 
 ```css
 #stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;
@@ -31,62 +29,49 @@ prototipe; pecah ke struktur di atas begitu adegan > 3.
 const s = Math.min(innerWidth/1920, innerHeight/1080);
 ```
 
-**Kenapa:** komposisi tidak boleh berubah karena ukuran jendela. Posisi yang
-disetujui di monitor 27" harus identik saat direkam. Ukuran jendela hanya
-mengubah zoom, bukan layout.
+**Why:** the composition must not change with the window size. A position approved on a 27-inch monitor must be identical in the recording. Window size changes only the zoom, not the layout.
 
-## Rig kamera `#world`
+## Camera rig `#world`
 
 ```
 #stage
-└── #world            ← rig kamera: DI-SCALE/TRANSLATE oleh timeline
-    ├── <canvas>      ← WebGL (latar 3D)
-    ├── .bgfx         ← gradient overlay (blend screen)
-    └── #dom          ← semua adegan teks/UI
-├── .leak             ← light leak: DI LUAR world, lapisan paling atas
+└── #world            ← camera rig: SCALED/TRANSLATED by the timeline
+    ├── <canvas>      ← WebGL (3D background)
+    ├── .bgfx         ← gradient overlay (screen blend)
+    └── #dom          ← all scene text/UI
+├── .leak             ← light leak: OUTSIDE world, topmost layer
 ├── .vignette, .grain
 ```
 
-**Kenapa world membungkus canvas juga:** saat kamera zoom, yang ikut membesar
-harus teks DAN latarnya.
-Men-zoom layer teks saja terasa palsu; men-zoom seluruh dunia terasa kamera.
-Light leak justru HARUS di luar world: ia cahaya di depan lensa, bukan
-bagian dunia.
+**Why the world also wraps the canvas:** when the camera zooms, both the text AND the background must scale. Zooming only the text layer looks fake; zooming the entire world feels like a camera move. A light leak MUST remain outside the world: it is light in front of the lens, not part of the scene.
 
 ## State-driven WebGL
 
-Scene Three.js tidak tahu apa-apa soal waktu. Ia mengekspos satu objek:
+The Three.js scene knows nothing about time. It exposes one object:
 
 ```js
 const state = {
   grid: 0, dust: .5, nebula: .6, stars: 0, tunnel: 0, flow: 0,
   camX: 0, camY: 0, camZ: 16, camRoll: 0, bloom: .85, shake: 0,
-  heroO: 0, heroS: 1, heroX: 0, heroY: 0, heroZ: 6,   // ornamen utama
+  heroO: 0, heroS: 1, heroX: 0, heroY: 0, heroZ: 6,   // main ornament
 };
 ```
 
-dan timeline GSAP men-tween angka-angka itu. Fungsi `render(t)` menerima
-`t = tl.time()`.
+The GSAP timeline tweens these values. The `render(t)` function receives `t = tl.time()`.
 
-**Kenapa:** satu sumber kebenaran waktu. Scrub, pause, dan export otomatis
-benar karena WebGL tidak punya jam sendiri.
+**Why:** there is one source of truth for time. Scrubbing, pausing, and exporting stay correct because WebGL does not run on its own clock.
 
-**Aturan `flow`:** benda yang "mengalir" (tunnel, hujan partikel) disimpan
-sebagai JARAK yang di-tween (`flow: '+=300'`), posisi tiap partikel =
-`(seed + flow*speed) % span`. JANGAN `pos += speed*dt` — itu akumulasi yang
-membuat scrub dan export tidak reproducible.
+**The `flow` rule:** moving elements (tunnels, particle rain) are stored as a tweened DISTANCE (`flow: '+=300'`). Each particle position is calculated as `(seed + flow*speed) % span`. NEVER use `pos += speed*dt`; accumulated movement makes scrubbing and export non-reproducible.
 
-## Timeline: detik absolut
+## Timeline: absolute seconds
 
 ```js
-tl.fromTo(chars, {...}, {...}, 8.10);   // ← angka absolut, bukan "+=0.3"
+tl.fromTo(chars, {...}, {...}, 8.10);   // ← absolute time, not "+=0.3"
 ```
 
-**Kenapa:** rundown adegan berisi angka detik; menulis angka yang sama di
-kode membuat urutan terbaca sekali lihat, dan menggeser satu adegan tidak
-merembet ke adegan lain. Sediakan konstanta `DURATION` di satu tempat.
+**Why:** the scene rundown contains timestamps. Using the same absolute values in code makes the sequence readable at a glance, and moving one scene does not cascade into others. Define a `DURATION` constant in one place.
 
-## State awal di CSS, bukan di GSAP
+## Initial state in CSS, not GSAP
 
 ```css
 .hero, .line, .obj, .ornament { opacity: 0 }
@@ -95,94 +80,56 @@ merembet ke adegan lain. Sediakan konstanta `DURATION` di satu tempat.
 tl.fromTo(el, {opacity:0,y:60}, {opacity:1,y:0, immediateRender:false}, 8.1);
 ```
 
-**Kenapa:** dengan `immediateRender:false`, CSS-lah yang memegang keadaan
-sebelum tween mulai — tanpanya semua elemen berkedip di frame pertama.
+**Why:** with `immediateRender:false`, CSS owns the state before the tween begins. Without it, elements may flash on the first frame.
 
-**JEBAKAN yang pernah terjadi:** selector state awal kalah spesifisitas.
-`.card.ghost{opacity:.85}` mengalahkan `.card{opacity:0}` sehingga elemen
-muncul mendahului animasinya. Jangan pernah menulis `opacity` di selector
-yang lebih spesifik dari selector state-awal; biarkan GSAP yang memberi
-nilai akhirnya.
+**A known trap:** an initial-state selector can lose on specificity. `.card.ghost{opacity:.85}` overrides `.card{opacity:0}`, making an element appear before its animation. Never set `opacity` in a selector more specific than the initial-state selector; let GSAP apply the final value.
 
-## Determinisme — daftar larangan
+## Determinism — prohibited patterns
 
-| Larangan | Gantinya |
+| Avoid | Use instead |
 |---|---|
-| `Math.random()` di render loop | sinus frekuensi tinggi: `Math.sin(t*137.2)` |
-| `Date.now()` / `performance.now()` | `tl.time()` diteruskan sebagai parameter |
-| `setInterval` untuk teks berjalan/mengetik | tween `{i:0→n}` + `onUpdate` slice |
-| akumulasi `pos += v*dt` | posisi = fungsi(seed, state.flow) |
-| `Math.random()` saat SETUP boleh | seed dibuat sekali saat load, bukan per frame |
+| `Math.random()` in the render loop | High-frequency sine: `Math.sin(t*137.2)` |
+| `Date.now()` / `performance.now()` | Pass `tl.time()` as a parameter |
+| `setInterval` for scrolling/typing text | Tween `{i:0→n}` + `onUpdate` slice |
+| Accumulation with `pos += v*dt` | Position = function(seed, state.flow) |
+| `Math.random()` during SETUP is allowed | Generate the seed once at load, not per frame |
 
-## Dev server wajib no-cache
+## The dev server must disable caching
 
-`python -m http.server` membiarkan browser menahan module JS lama lewat
-heuristic caching — edit "tidak ngefek", dan kamu akan mengejar hantu.
-Selalu pakai server yang mengirim `Cache-Control: no-store`
-(`scripts/serve.py`). ES module tidak jalan lewat `file://`, jadi server
-memang wajib.
+`python -m http.server` can let the browser retain old JS modules through heuristic caching. Edits then appear to have no effect, sending you on a ghost hunt. Always use a server that sends `Cache-Control: no-store` (`scripts/serve.py`). ES modules do not work through `file://`, so a server is required during multi-file development.
 
-## Verifikasi vs export — dua hal berbeda
+## Verification vs. export — two different tasks
 
-- **Verifikasi** (setiap batch perubahan): `scripts/snap.mjs` memotret
-  6–20 detik kunci lewat `OPENER.seek(t)`; hasilnya dilihat, bukan
-  disimpan. Tanpa Node: `?debug=1` + screenshot manual.
-- **Export** (hanya bila user minta MP4): render semua frame. Jangan
-  tertukar — merender penuh untuk "ngetes" membuang ribuan gambar dan tidak
-  memberi penilaian apa pun.
+- **Verification** (after every batch of changes): `scripts/snap.mjs` captures 6–20 key timestamps through `OPENER.seek(t)`; inspect the results rather than treating them as final output. Without Node.js: use `?debug=1` and take manual screenshots.
+- **Export** (only when the user requests MP4): render every frame. Do not confuse this with testing; a full render for a quick check creates thousands of images without adding useful evaluation.
 
-## Export ke video
+## Export to video
 
-Jangan merekam layar untuk hasil final (frame drop). Karena semuanya
-deterministik: set `tl.time(frame/fps)` → tunggu 2× rAF (satu untuk GSAP
-menulis style, satu untuk render loop menggambar) → screenshot → ulangi.
-`scripts/export-frames.mjs` melakukannya via puppeteer; gabungkan dengan:
+Do not use screen recording for final output (it can drop frames). Because the animation is deterministic: set `tl.time(frame/fps)` → wait for two `requestAnimationFrame` cycles (one for GSAP to write styles, one for the render loop to draw) → take a screenshot → repeat. `scripts/export-frames.mjs` does this with Puppeteer; then combine the frames with:
 
 ```
 ffmpeg -framerate 60 -i frames/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 16 out.mp4
 ```
 
-Ekspos `window.OPENER = { tl, DURATION }` supaya skrip export (dan debugging
-konsol) bisa mengendalikan timeline.
+Expose `window.OPENER = { tl, DURATION }` so the export script (and the debugging console) can control the timeline.
 
-## Panel kontrol developer — tersembunyi
+## Developer control panel — hidden
 
-Jangan tampilkan player di deliverable. Default: autoplay saat dibuka, loop
-saat selesai, R ulang, Space jeda. Panel (play/pause, slider scrub, jam
-`t.toFixed(2)`) hanya muncul dengan `?debug=1`; `?clean=1` = tanpa panel dan
-tanpa autoplay untuk skrip export. Scrub tetap alat review utama user —
-mereka berpikir dalam "detik ke-X" — tapi lewat URL debug, bukan di hasil.
+Do not show a player in the deliverable. Defaults: autoplay on open, loop on completion, R to restart, Space to pause. The panel (play/pause, scrub slider, `t.toFixed(2)` clock) appears only with `?debug=1`; `?clean=1` disables the panel and autoplay for export scripts. Scrubbing remains the user's primary review tool—they think in terms of “at second X”—but it is accessed through the debug URL, not the final output.
 
-## Verifikasi visual (bukan opsional)
+## Visual verification (mandatory)
 
-Setelah tiap batch perubahan: buka di browser, `tl.pause(); tl.time(X)` di
-konsol untuk tiap detik kunci, screenshot, nilai dengan heuristik di
-`anti-ppt.md`. Kode yang jalan ≠ adegan yang benar; hampir semua revisi
-user datang dari MELIHAT, bukan dari error.
+After every batch of changes, open the project in a browser. Run `tl.pause(); tl.time(X)` in the console for each key timestamp, capture screenshots, and evaluate them using the heuristics in `anti-ppt.md`. Working code does not guarantee a good scene; nearly all user revisions come from LOOKING at the result, not from runtime errors.
 
+## Deliverable format: one file, no server
 
-## Bentuk deliverable: satu berkas, tanpa server
+Development may use multiple files (`css/`, `js/`) and a no-cache server. The DELIVERABLE, however, is one `index.html` that can be opened by double-clicking:
 
-Selama pengembangan boleh multi-file (css/, js/) + server no-cache. Tapi yang
-DISERAHKAN adalah satu `index.html` yang bisa diklik dua kali:
+- Inline `<style>` and `<script type="module">`. Technical reason: Chrome blocks `<script type="module" src="js/app.js">` from `file://` (`origin null` → CORS), while an inline module can import from HTTPS CDNs without that issue.
+- Continue using an import map and GSAP/Three.js from a CDN (internet required, server not required). Google Fonts can also be loaded from the web.
+- Local assets (icons, images) can use relative paths; `<img src="icon.png">` is safe with `file://`.
+- Avoid `fetch()`/XHR requests to local files; these are blocked by `file://`.
+- Node/Puppeteer is only for MP4 rendering; do not let users think the opener needs `node_modules`. Explain this in the README. Without Node.js, use screen recording (noting that frames may drop). Without Python, nothing is lost: a server is only needed for local modules, and the single-file deliverable does not use them.
+- Render/snapshot scripts use `pathToFileURL(process.cwd())` by default, so they work without a server. An HTTP URL can still be supplied through the `URL` environment variable.
 
-- `<style>` dan `<script type="module">` ditulis inline. Alasannya teknis:
-  Chrome menolak `<script type="module" src="js/app.js">` dari `file://`
-  (origin `null` → CORS), sedangkan module inline boleh meng-`import` dari
-  CDN https tanpa masalah.
-- Import map + GSAP/Three dari CDN tetap dipakai (butuh internet, tidak butuh
-  server). Font Google juga.
-- Aset lokal (ikon, gambar) cukup path relatif — `<img src="icon.png">`
-  aman di `file://`.
-- Hindari `fetch()`/XHR ke berkas lokal — itu diblokir di `file://`.
-- Node/puppeteer hanya untuk render MP4; jangan sampai user mengira opener
-  butuh `node_modules`. Jelaskan itu di README. Tanpa Node: rekam layar
-  (dengan catatan bisa drop frame). Tanpa Python: tidak ada yang hilang —
-  server hanya perlu bila memakai module lokal, dan deliverable satu-berkas
-  tidak memakainya.
-- Skrip render/snap memakai default `pathToFileURL(process.cwd())` supaya
-  bekerja tanpa server; URL http tetap bisa dioper lewat env `URL`.
-
-Proses inline yang aman: baca css & js, ganti tag `<link>`/`<script src>`
-dengan isinya, pastikan JS tidak mengandung `</script>`, lalu hapus folder
-sumbernya supaya tidak ada dua kebenaran.
+Safe inlining workflow: read the CSS and JS, replace `<link>`/`<script src>` tags with their contents, make sure the JS does not contain `</script>`, then remove the source folders so there is only one source of truth.
