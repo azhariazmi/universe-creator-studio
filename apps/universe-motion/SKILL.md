@@ -1,18 +1,18 @@
 ---
-name: bang-motion
+name: universe-motion
 description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
 license: MIT
 metadata:
-  author: Bang Tutorial
-  author_url: https://youtube.com/bangtutorial
+  author: Azhari Universe
+  author_url: https://www.youtube.com/@azhari-azmi
   version: "1.19.0"
   updated: "2026-09-14"
-  homepage: https://github.com/bangtutorial/bang-motion
+  homepage: https://azhari-universe.vercel.app/
 ---
 
-# Bang Motion — motion graphic web yang bukan PPT
+# Universe Motion — cinematic motion graphics for the web
 
-**v1.19.0 · by [Bang Tutorial](https://youtube.com/bangtutorial) · MIT.** Riwayat perubahan di `CHANGELOG.md`;
+**Universe Motion v1.0.0 · maintained by Azhari Universe · MIT.** Riwayat perubahan di `CHANGELOG.md`;
 cara pasang di `README.md`.
 
 Skill ini untuk AI coding agent apa pun (format Agent Skills terbuka).
