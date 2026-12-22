@@ -1,579 +1,291 @@
-# Explainer — cerita bergambar, bukan promo
+# Explainer — illustrated storytelling, not a promo
 
-Untuk kartun edukasi flat berkarakter (gaya 6, **kartun panggung**: satu panggung
-per adegan, rig sendi, nol caption), baca [kartun-panggung.md](kartun-panggung.md).
-Jumlah kalimat tidak menentukan jumlah shot; lebih banyak gerak kamera juga
-bukan otomatis lebih menarik. Bagian resep kolase di bawah adalah opsi, bukan
-pola wajib bagi semua explainer.
+For flat educational cartoons with characters (style 6, **stage cartoon**: one stage per scene, jointed rigs, no captions), read [kartun-panggung.md](kartun-panggung.md).
+The number of sentences does not determine the number of shots, and more camera movement does not automatically make a video more interesting. The collage recipes below are options, not mandatory patterns for every explainer.
 
-Dua gaya explainer yang paling sering dipakai:
+Two commonly used explainer styles:
 
-| | Kartun + VO | Jurnalisme visual (foto) |
+| | Cartoon + VO | Visual journalism (photographs) |
 |---|---|---|
-| Cocok untuk | sains/edukasi, ±75 dtk, 9:16 | berita/geopolitik, ±75 dtk, 9:16 |
-| Latar | kertas krem bertekstur + noda warna | hitam pekat + grain tipis |
-| Gambar | ilustrasi flat digenerate (GPT Image 2) lalu latar dihapus → cutout | foto asli berlisensi bebas (Wikimedia Commons, NASA, DVIDS) |
-| Teks | Bricolage Grotesque tebal + Caveat (tulisan tangan) | Barlow Condensed tebal + IBM Plex Mono (kicker) |
-| Aksen | pill warna (oranye/teal/merah/mustard), coretan spidol | highlighter kuning, merah untuk peringatan, garis putus |
-| Suara | VO diikat ke timeline | tanpa VO — teks membawa cerita, beat 3–5 dtk untuk dibaca |
+| Best for | science/education, ~75 s, 9:16 | news/geopolitics, ~75 s, 9:16 |
+| Background | textured cream paper + color stains | deep black + subtle grain |
+| Images | generated flat illustrations (GPT Image 2), background removed → cutouts | freely licensed real photographs (Wikimedia Commons, NASA, DVIDS) |
+| Typography | bold Bricolage Grotesque + handwritten Caveat | bold Barlow Condensed + IBM Plex Mono (kicker) |
+| Accents | colored pills (orange/teal/red/mustard), marker scribbles | yellow highlighter, red warnings, dashed lines |
+| Sound | VO locked to timeline | no VO — text carries the story, 3–5 s reading beats |
 
-Opener menjual satu perasaan; explainer **mengantar satu argumen**. Hukum
-anti-PPT tetap berlaku, tapi dengan dua kelonggaran: satu adegan boleh punya
-kalimat + satu angka/anotasi, dan mockup/peta/grafik boleh "padat" karena
-dibaca sebagai gambar.
+An opener sells a feeling; an explainer **delivers an argument**. The anti-PowerPoint rules still apply, with two allowances: a scene may contain a sentence plus one number/annotation, and mockups/maps/charts may be visually dense because they are read as images.
 
-## Langkah nol: pastikan gayanya, rasio, durasi, suara
+## Step zero: confirm style, aspect ratio, duration, and audio
 
-User sering hanya bilang "buatkan explainer tentang X". Kalau dibiarkan,
-model mengarang gaya, rasio, DAN durasi — bisa jadi 10 menit. Sebelum
-menulis apa pun, ajukan SATU pertanyaan (pakai mekanisme tanya-jawab agenmu
-bila ada; kalau tidak, tulis daftarnya dan tunggu jawaban) berisi empat hal.
-Lewati bagian yang sudah disebut user; bila ada video referensi, gaya
-diambil dari sana (ritmenya — lihat SKILL.md Hukum #3).
+Users often only say “make an explainer about X.” If left unspecified, the model invents the style, aspect ratio, AND duration — it might become ten minutes. Before writing anything, ask ONE question (use your agent's question-and-answer mechanism if available; otherwise list the choices and wait). Include four details. Skip anything the user has already specified. If a reference video is provided, derive the style from it (its rhythm — see Law #3 in SKILL.md).
 
-**Gaya** (sertakan satu baris rekomendasi: sejarah → 4 atau 1; berita → 2;
-produk → 3; gerak/rute → 5; sains/edukasi berkarakter → 6; topik ringan → 1):
+**Style** (include one recommendation line: history → 4 or 1; news → 2; product → 3; movement/routes → 5; character-led science/education → 6; light topic → 1):
 
-| # | Gaya | Rasanya | Cocok untuk | Aset |
+| # | Style | Feel | Best for | Assets |
 |---|---|---|---|---|
-| 1 | Kartun kolase | kertas krem, cutout ilustrasi flat, pill warna, tulisan tangan | edukasi sains/anak, topik ringan | ilustrasi digenerate → latar dihapus |
-| 2 | Jurnalisme visual | hitam, foto asli, highlighter kuning, tag sumber | berita, isu viral, geopolitik | foto berlisensi bebas (Wikimedia/NASA) |
-| 3 | Katalog putih | putih bergrid, cutout foto, tipografi campur, coretan | produk, brand, profil perusahaan | foto produk/orang, latar dihapus |
-| 4 | Sketsa vintage | kertas sepia, ukiran/etsa, serif klasik, anotasi karat | sejarah, biografi, penemuan | ilustrasi gaya ukiran digenerate |
-| 5 | Aksi kontinu (vektor) | dunia mengalir, satu subjek, angka di dalam dunia, ganti sudut | kecepatan, rute, transportasi, olahraga, proses | 100 % SVG digambar, tanpa generate |
-| 6 | Kartun panggung | flat cerah, satu panggung per adegan, tokoh bersendi beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | tubuh & dunia vektor; kepala digenerate → ekspresi lokal |
+| 1 | Collage cartoon | cream paper, flat illustration cutouts, color pills, handwriting | science/children's education, light topics | generated illustrations → background removed |
+| 2 | Visual journalism | black, real photographs, yellow highlighter, source tags | news, viral issues, geopolitics | freely licensed photos (Wikimedia/NASA) |
+| 3 | White catalogue | white grid, photo cutouts, mixed typography, scribbles | products, brands, company profiles | product/people photos, background removed |
+| 4 | Vintage sketch | sepia paper, engraving/etching, classic serif, rust annotations | history, biographies, inventions | generated engraving-style illustrations |
+| 5 | Continuous action (vector) | flowing world, one subject, numbers inside the world, changing viewpoints | speed, routes, transport, sports, processes | 100% hand-drawn SVG, no generation |
+| 6 | Stage cartoon | bright flat colors, one stage per scene, jointed characters acting, living machines/water/plants, no captions | character-led science/social education, processes and impact, stories | vector bodies and world; generated heads → local expressions |
 
-**Tiga hal lain dalam pertanyaan yang sama:**
+**The other three details in the same question:**
 
-| Hal | Pilihan | Default bila "terserah" |
+| Detail | Choices | Default if user says “up to you” |
 |---|---|---|
-| Rasio | 16:9 (YouTube/layar) · 9:16 (Reels/TikTok/Shorts) · 1:1 | 16:9 |
-| Durasi | 30 dtk · 60 dtk · 90 dtk | 60 dtk |
-| Suara | tanpa suara · VO dikirim user nanti (bangun dulu, retime kemudian) · musik saja | tanpa suara, naskah VO tetap ditulis |
+| Aspect ratio | 16:9 (YouTube/screens) · 9:16 (Reels/TikTok/Shorts) · 1:1 | 16:9 |
+| Duration | 30 s · 60 s · 90 s | 60 s |
+| Audio | silent · VO supplied by user later (build first, retime later) · music only | silent, but still write the VO script |
 
-Yang TIDAK ditanya: caption (default tanpa) dan player (default tanpa,
-autoplay + loop).
+Do NOT ask about captions (default off) or player (default off, autoplay + loop).
 
-**Pagar durasi:** ikuti durasi brief dan VO; default tetap ringkas. Jumlah
-adegan ditentukan oleh konteks yang berubah. Beberapa kalimat dapat memakai
-satu dunia dengan aktivitas yang berkembang. Materi berlebih dipotong,
-bukan videonya dipanjangkan. Permintaan "10 menit" → konfirmasi, lalu pecah
-per bab ≤ 90 dtk dengan berkas terpisah.
+**Duration guardrail:** follow the brief and VO duration; keep the default concise. Scene count is determined by changes in context. Several sentences can use one world whose activity develops. Cut excess material instead of extending the video. For a “10-minute” request, confirm, then split into chapters of at most 90 seconds with separate files.
 
-## Penyerahan: naskah VO ikut di pesan, user yang mengisi suaranya
+## Delivery: include the VO script in the message; the user supplies the recording
 
-Explainer hampir selalu berakhir dengan VO dari user (direkam sendiri atau
-di-generate di layanan TTS pilihannya). Jadi urutan bakunya: bangun tanpa
-suara dengan timing baca → serahkan `index.html` + naskah VO DI DALAM pesan
-penutup → minta user merekam/generate dan mengirim ulang audionya → retime
-video ke audio itu. Contoh penutup:
+Explainers usually end with VO supplied by the user (recorded personally or generated with their chosen TTS service). The standard sequence is therefore: build silently with reading-time timing → deliver `index.html` + the VO script IN THE closing message → ask the user to record/generate and send the audio → retime the video to that audio. Example closing message:
 
-> Naskah VO (satu paragraf = satu adegan, angka ditulis dengan kata):
+> VO script (one paragraph per scene; write numbers as words):
 > 1. …
 > 2. …
-> Rekam atau generate dengan suara pilihanmu — bicara wajar, jeda ±1 detik
-> antar paragraf, format wav/mp3 bebas — lalu kirim ke sini; videonya akan
-> saya sinkronkan ke suara itu.
+> Record or generate it with your chosen voice — speak naturally, with ~1 second between paragraphs; WAV/MP3 are both fine — then send it here. The video will be synchronised to that recording.
 
-Naskah yang sama disimpan sebagai `vo-script.md`. Jangan hanya menulis
-"naskah ada di berkas": user membaca pesan, bukan folder.
+Save the same script as `vo-script.md`. Do not merely say “the script is in the file”: the user reads the message, not the folder.
 
-## Mulai dari starter yang benar
+## Start from the correct starter
 
-Explainer SELALU dimulai dari starter gayanya (folder `assets/`):
-`starter-explainer-kartun.html`, `starter-explainer-jurnalisme.html`,
-`starter-explainer-katalog.html`, `starter-explainer-sketsa.html`, atau
-`starter-explainer.html` untuk aksi kontinu. Kelimanya satu rig; yang beda
-hanya PERMUKAAN (tekstur latar, jenis aset, font, warna). Dua mode gerak:
+An explainer ALWAYS starts from the starter for its style (in `assets/`):
+`starter-explainer-kartun.html`, `starter-explainer-jurnalisme.html`, `starter-explainer-katalog.html`, `starter-explainer-sketsa.html`, or `starter-explainer.html` for continuous action. They share one rig; only the **surface** differs (background texture, asset types, fonts, colors). There are two motion modes:
 
-| Mode | Dunia | Gerak utama | Gaya yang memakainya |
+| Mode | World | Main movement | Styles that use it |
 |---|---|---|---|
-| ALIRAN | strip parallax mengalir dari profil kecepatan, subjek diam di frame, objek dunia melintas | dunia bergerak | aksi kontinu (vektor) |
-| KOLASE | kertas/foto/putih diam berisi cutout & foto, boleh lebih besar dari frame | kamera: `into` → `settle` → `look` → `home` lalu DIAM; aset `fly` dan tetap bergoyang | kartun kolase, jurnalisme foto, katalog putih, sketsa vintage |
+| FLOW | parallax strips flow according to the speed profile; subject stays in frame while world objects pass | the world moves | continuous action (vector) |
+| COLLAGE | stationary paper/photo/white surface containing cutouts and photos; may be larger than the frame | camera: `into` → `settle` → `look` → `home`, then HOLD; assets `fly` in and keep swaying | collage cartoon, photo journalism, white catalogue, vintage sketch |
 
-Keduanya boleh dicampur dalam satu video (mis. kolase untuk sejarah, lalu
-whip ke peta simulasi). Starter kolase sudah berisi contoh koreografi wajib:
-mulai close-up aset A → `look` ke aset B → `home` (zoom out selesai) → baru
-`say` kalimat + `draw` anotasi + label → `unsay` → `into`/`settle`
-push-through ke adegan 2 yang letaknya di luar frame (bukan section
-di-fade).
+Both may be mixed in one video (e.g. collage for history, then whip to a map simulation). The collage starter already contains the required example choreography:
+start close on asset A → `look` toward asset B → `home` (finish zooming out) → only then `say` the sentence + `draw` annotation + label → `unsay` → `into`/`settle` push-through to scene 2, which is outside the frame (not a section faded in).
 
-Jebakan scrub: `tl.pause(t)` GSAP menekan callback (`suppressEvents`), jadi
-`onUpdate: applyCam` tidak jalan saat snapshot/scrub walau saat diputar
-normal jalan. `seek` harus `tl.pause(t,false)` lalu `applyCam()`. Yang tidak boleh: menulis dari nol atau dari starter
-opener — hampir pasti berujung "section yang di-fade".
+Scrubbing trap: GSAP `tl.pause(t)` suppresses callbacks (`suppressEvents`), so `onUpdate: applyCam` does not run during snapshots/scrubbing even though it works during normal playback. Seeking must use `tl.pause(t,false)` and then `applyCam()`. Do not write from scratch or start from the opener starter — that almost always produces “sections fading in.”
 
-## Default yang sering salah dikira
+## Defaults that are often misunderstood
 
-- **Rasio: default 16:9 (1920×1080) atau mengikuti layar user.** 9:16 HANYA
-  bila user memintanya (Reels/TikTok/Shorts). Jangan berasumsi explainer =
-  vertikal.
-- **Tanpa player.** Autoplay + loop; panel scrub hanya `?debug=1`.
-- **Tanpa subtitle/caption.** Default tidak ada teks pendamping VO di bawah
-  layar; caption hanya bila user minta. Informasi dibawa oleh angka besar,
-  label yang hidup di dalam dunia (papan nama, tanda stasiun), dan gambar.
-- **Pelajari prinsip referensi, jangan salin perangkat tata letaknya.** Panel
-  tiga kolom, subtitle bawah, bentuk odometer — kalau referensi memakainya,
-  itu contoh, bukan resep. Ambil prinsipnya (angka di dunia, subjek terus
-  bergerak) lalu wujudkan dengan cara sendiri.
-- **Panggung diskalakan ke jendela dengan `position:absolute; left:50%;
-  top:50%; transform:translate(-50%,-50%) scale(s)`**, bukan grid
-  `place-items:center` — sel grid ikut setinggi panggung mentah, sehingga
-  panggung terdorong ke bawah dan terpotong.
+- **Aspect ratio: default 16:9 (1920×1080) or follow the user's screen.** 9:16 ONLY when requested (Reels/TikTok/Shorts). Do not assume every explainer is vertical.
+- **No player.** Autoplay + loop; scrub panel only with `?debug=1`.
+- **No subtitles/captions.** By default, do not put VO text at the bottom of the screen; captions only if requested. Information is carried by large numbers, labels that belong inside the world (station signs, nameplates), and imagery.
+- **Learn principles from references; do not copy their layout devices.** Three-column panels, bottom subtitles, odometer shapes — if a reference uses them, they are examples, not recipes. Take the principle (numbers inside the world, subject always moving) and express it in your own way.
+- **Scale the stage to the window with `position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(s)`**, not a grid with `place-items:center`. The grid cell inherits the raw stage height, pushing the stage down and cropping it.
 
-## Struktur yang dipelajari dari referensi (bukan ditiru)
+## Structure learned from references (not copied)
 
-Explainer kolase dan explainer jurnalisme visual yang baik punya tulang
-yang sama, dan tulang inilah yang boleh dipakai ulang:
+Good collage and visual-journalism explainers share a backbone. This backbone may be reused:
 
-1. **Hook** = satu gambar + satu klaim yang bikin penasaran (viral, angka
-   aneh, pertanyaan).
-2. **Pertanyaan eksplisit** di layar ("Kenapa bisa?", "Kenapa tahun ini?").
-3. **Konteks visual**: peta / foto lokasi / ilustrasi dunia, dengan label
-   dan satu lingkaran merah di titik penting.
-4. **Angka besar** yang menghitung naik, lalu dibandingkan (bar sebelum/sesudah).
-5. **Linimasa** 2–3 tanggal, satu kalimat per tanggal.
-6. **Grafik** yang menggambar diri (garis harga, area di bawahnya).
-7. **Dampak ke penonton** ("terasa di dompet sehari-hari").
-8. **Penutup yang menggema ke hook** + daftar sumber kecil.
+1. **Hook** = one image + one intriguing claim (viral fact, unusual number, question).
+2. **Explicit question** on screen (“How is that possible?”, “Why this year?”).
+3. **Visual context**: map / location photo / illustrated world, with labels and one red circle at the key point.
+4. **Large number** counts upward, then is compared (before/after bars).
+5. **Timeline** with 2–3 dates, one sentence per date.
+6. **Chart** draws itself (price line, area beneath it).
+7. **Audience impact** (“felt in everyday spending”).
+8. **Ending echoes the hook** + a small source list.
 
-Jangan ambil: palet, font, layout persis, maskot, kalimat. Ganti semuanya.
+Do not take the palette, fonts, exact layout, mascot, or wording. Replace all of them.
 
-## Satu adegan = 3–5 elemen yang menumpuk (bukan satu gambar)
+## One scene = 3–5 accumulating elements (not one image)
 
-Kegagalan yang umum: tiap adegan hanya SATU cutout + satu kalimat. Walau kamera
-sudah bergerak, penonton tidak tahu "seperti apa" hal yang diceritakan — satu
-simbol tidak cukup menjelaskan. Explainer jurnalistik yang baik (±20 beat per
-30 dtk) memakai pola berikut:
+A common failure: each scene contains only ONE cutout and one sentence. Even if the camera moves, viewers cannot picture what is being described — one symbol is not enough to explain it. A good journalistic explainer (~20 beats per 30 s) uses this pattern:
 
-1. **Akresi per frasa.** Tiap frasa VO MENAMBAH satu elemen; elemen lama
-   tetap di tempat. Adegan selesai dengan 3–5 elemen (maksimal 5) yang
-   bersama-sama menjelaskan: subjek (foto/cutout) + bukti (dokumen, kliping,
-   layar) + skala (angka atau grid pengulangan) + label/stempel tanggal +
-   coretan. Contoh "pesan musuh tak terbaca" = kapal → kapal selam melintas →
-   radio penyadap → lembar telegram berisi sandi yang terus berganti + stempel
-   RAHASIA → kalimat.
-2. **Bukti, bukan hiasan.** Pilih elemen yang menjawab "seperti apa
-   bentuknya?": dokumen ketik dengan stempel (nama perkara · BERSALAH),
-   kliping koran dengan frasa disorot, kartu sumber (badge media + judul),
-   layar/mockup, blok tanggal. Dokumen dibangun di HTML (kertas putih +
-   border tipis + mono + stempel miring merah) — tidak perlu digenerate.
-3. **Pengulangan untuk skala.** Satu gambar diperbanyak jadi grid (foto anak sekolah
-   jadi puluhan; satu rotor mesin jadi 12 rotor)
-   dengan stagger `back.out` — lebih terasa daripada angka saja. Angka
-   tetap ada, tapi bukan satu-satunya.
-4. **Foto → dokumen.** Foto zoom out lalu ternyata ada di sampul majalah /
-   koran; blok tahun muncul di sebelahnya. Satu aset, dua makna.
-5. **Elemen yang bergerak sendiri** (deterministik dari `tl.time()`):
-   huruf sandi berganti lalu terurai jadi teks terbaca, jarum jam berlari ke
-   tengah malam, angka menghitung naik, palu hakim mengetuk.
-6. **Kamera tetap satu per adegan**: elemen menumpuk di area yang sama;
-   kamera `look` sedikit (±200 px, z 1–1,15) untuk menyambut elemen baru.
-   Elemen baru = look kecil, bukan cut.
-7. **Batas teks tidak berubah**: satu kalimat besar + satu label per adegan.
-   Dokumen/stempel/blok tanggal/catatan tangan dihitung OBJEK (dibaca sebagai
-   gambar) bukan tingkat teks — syaratnya isi ≤ 3 baris pendek.
-8. **Aset tambahan cepat**: properti fotoreal "studio product photo,
-   isolated on pure white" (Higgsfield `gpt_image_2_5`, tanpa wajah orang
-   nyata) ditumpuk `mix-blend-mode:multiply` — latar putihnya lenyap di atas
-   grid tanpa hapus latar. Jangan beri `drop-shadow` pada elemen multiply
-   (bayangannya jadi persegi); bayangan sudah ada di fotonya. Foto arsip
-   berlatar rumit tetap lewat `image_background_remover` (butuh `prompt`),
-   lalu pangkas margin transparan (bbox alpha) supaya ukuran CSS = isi.
-9. Kalau `remove_background` menghapus subjeknya (kapal hilang, tersisa
-   haluan kapal lain), jangan dipaksa — generate properti pengganti.
+1. **Accumulate by phrase.** Each VO phrase ADDS one element; earlier elements remain in place. A scene ends with 3–5 elements (maximum 5) that explain the idea together: subject (photo/cutout) + evidence (document, clipping, screen) + scale (number or repeated grid) + label/date stamp + scribble. Example: “enemy messages could not be read” = ship → submarine passing → intercept radio → telegram sheet with changing cipher + SECRET stamp → sentence.
+2. **Evidence, not decoration.** Choose elements that answer “what did it look like?”: typed document with stamp (case name · GUILTY), newspaper clipping with phrase highlighted, source card (media badge + headline), screen/mockup, date block. Build documents in HTML (white paper + thin border + mono font + angled red stamp) — no need to generate them.
+3. **Repeat to show scale.** Multiply one image into a grid (one schoolchild photo becomes dozens; one machine rotor becomes 12 rotors) with staggered `back.out` animation — more impactful than a number alone. Keep the number, but do not make it the only evidence.
+4. **Photo → document.** Zoom a photo out until it is revealed to be on a magazine/newspaper cover; a year block appears beside it. One asset, two meanings.
+5. **Elements that animate independently** (deterministic from `tl.time()`): cipher letters change, then resolve into readable text; clock hands race to midnight; number counts upward; judge's gavel strikes.
+6. **Keep one camera per scene**: elements accumulate in the same area; camera makes a small `look` (±200 px, z 1–1.15) to welcome a new element. A new element means a small look, not a cut.
+7. **Text limits do not change**: one large sentence + one label per scene. Documents/stamps/date blocks/handwritten notes count as OBJECTS (read as images), not extra text levels — provided their content is no more than three short lines.
+8. **Fast supplementary assets**: photoreal props (“studio product photo, isolated on pure white”; Higgsfield `gpt_image_2_5`, no real human faces) can be layered with `mix-blend-mode:multiply` — the white background disappears over the grid without background removal. Do not add `drop-shadow` to multiply elements (the shadow becomes rectangular); the photo already has a shadow. Archival photos with complex backgrounds still go through `image_background_remover` (requires `prompt`), then crop transparent margins (alpha bbox) so CSS dimensions match the content.
+9. If `remove_background` removes the subject (ship disappears, leaving another ship's bow), do not force it — generate a replacement prop.
 
-Helper di `assets/starter-explainer-katalog.html`: `slam` (stempel
-dihentak), `block` (blok tanggal disingkap dari kiri), `multiply` (grid
-beruntun); CSS `.doc`, `.stampblk`, `.pnote`, `.grid`, `.cut.card`.
+Helpers in `assets/starter-explainer-katalog.html`: `slam` (stamp slams down), `block` (date block revealed from left), `multiply` (staggered grid); CSS `.doc`, `.stampblk`, `.pnote`, `.grid`, `.cut.card`.
 
-## Resep teknis
+## Technical recipes
 
-**Panggung 9:16**: `#stage` 1080×1920, `fit()` sama seperti 16:9. Judul
-88–168 px, kicker mono 26 px, kredit foto 20 px kiri-bawah.
+**9:16 stage:** `#stage` is 1080×1920; `fit()` is the same as 16:9. Title 88–168 px, mono kicker 26 px, photo credit 20 px bottom-left.
 
-**Kalimat per kata** (`say/unsay`): tiap kata `<span class="wd">` (nowrap)
-masuk `yPercent 60→0, scaleY 1.3→1`, stagger 0.07–0.12, blur vertikal;
-kata kunci `<span class="wd hl"><i></i>kata</span>` — `<i>` adalah
-highlighter yang `scaleX 0→1` dari kiri SETELAH kata-katanya selesai
-(`hlAt`). Frasa yang harus bisa patah baris JANGAN dijadikan satu `.wd`
-(itu penyebab teks meluber ke luar frame di 9:16).
+**Word-by-word sentence animation** (`say/unsay`): each word is a `<span class="wd">` (nowrap), entering with `yPercent 60→0, scaleY 1.3→1`, stagger 0.07–0.12, vertical blur. Highlight word: `<span class="wd hl"><i></i>word</span>` — the `<i>` is the highlighter, scaling `scaleX 0→1` from the left AFTER the words finish (`hlAt`). Do NOT combine a phrase that must wrap into one `.wd` (that causes text overflow outside a 9:16 frame).
 
-**Foto** (`photo(sel, at, end, {from,to,x,y})`): `object-fit:cover`, masuk
-dengan blur berarah, lalu Ken Burns `scale 1→1.12–1.25` + geser sedikit
-sepanjang adegan (`ease:'none'`). Gradasi gelap di atas/bawah (`.dim`,
-`.top`) supaya teks kontras. Grain ringan `mix-blend-mode:overlay`.
+**Photos** (`photo(sel, at, end, {from,to,x,y})`): `object-fit:cover`, enter with directional blur, then Ken Burns `scale 1→1.12–1.25` + slight movement throughout the scene (`ease:'none'`). Dark gradients at top/bottom (`.dim`, `.top`) maintain text contrast. Light grain with `mix-blend-mode:overlay`.
 
-**Cutout ilustrasi** (`enter/leave`): masuk dari bawah dengan overshoot
-`back.out(1.4)`, drop-shadow di elemen pembungkus. Filter warna (grayscale)
-taruh di `<img>`, bukan di pembungkus — `blurTween` menulis `filter` pada
-pembungkus dan menghapus filter lain.
+**Illustration cutouts** (`enter/leave`): enter from below with `back.out(1.4)` overshoot, drop-shadow on the wrapper element. Put color filters (grayscale) on `<img>`, not the wrapper — `blurTween` writes `filter` on the wrapper and removes other filters.
 
-**Anotasi SVG** (`draw`): `strokeDasharray = L`, `strokeDashoffset L→0`.
-Set `opacity:0` sampai detik mulainya — linecap bulat pada panjang 0 tampak
-sebagai titik nyasar. Garis putus-putus tidak bisa pakai dashoffset (akan
-"berjalan"); pakai `clip-path: inset()` yang dibuka dari kiri (`drawDash`).
+**SVG annotations** (`draw`): `strokeDasharray = L`, `strokeDashoffset L→0`. Set `opacity:0` until the start time — round linecaps at length 0 look like stray dots. Dashed lines cannot use dashoffset (they appear to “move”); use `clip-path: inset()` opened from the left (`drawDash`).
 
-**Peta**: citra satelit domain publik (NASA MODIS/Worldview) sebagai dasar +
-label `.tag` mono dengan garis kiri kuning + lingkaran merah + garis putus
-jalur. Lebih jujur dan lebih cepat daripada menggambar peta sendiri.
+**Maps:** public-domain satellite imagery (NASA MODIS/Worldview) as a base + mono `.tag` labels with yellow left rule + red circle + dashed route. More accurate and faster than drawing the map yourself.
 
-**Grafik garis**: hitung titik dari data di JS, `path` digambar dengan
-dashoffset, area gradasi fade-in setelahnya, titik data pop stagger, label
-hanya untuk 2–3 titik penting (awal, puncak, terakhir).
+**Line charts:** calculate points from data in JS; draw the `path` using dashoffset, fade in the gradient area afterwards, stagger-pop data points, and label only 2–3 important points (start, peak, end).
 
-**Angka besar**: tween objek `{v}` → `textContent = Math.round(v)`;
-`font-variant-numeric: tabular-nums`.
+**Large numbers:** tween an object `{v}` → `textContent = Math.round(v)`; use `font-variant-numeric: tabular-nums`.
 
-**Tint per adegan**: lapisan `.tint` full-frame (malam/dingin/gelap) di
-dalam `#world`, di-tween opacity — murah dan langsung mengubah mood.
+**Per-scene tint:** full-frame `.tint` layer (night/cool/dark) inside `#world`, tween opacity — inexpensive and immediately changes the mood.
 
-**Potongan antar adegan** (`cut`): dorong dunia 1.05× lalu adegan baru
-lahir 1.08–1.12× dan mengendap ke 1 dalam 0.8 dtk; elemen lama keluar ke
-atas dengan blur SAMBIL yang baru masuk. Kamera tetap bernapas di antara.
+**Scene transitions** (`cut`): push the old world to 1.05×, then the new scene enters at 1.08–1.12× and settles to 1 over 0.8 s; old elements leave upward with blur WHILE the new ones enter. The camera keeps breathing between scenes.
 
-**Retime ke VO yang datang belakangan** (video dirancang dulu tanpa suara).
-Tanpa ffmpeg: buka `scripts/vo-pauses.html`, pilih audionya, salin `SEG`
-(mulai tiap potongan ucapan), `PARA` (mulai tiap paragraf = adegan) dan
-`DUR`; angkanya identik dengan `silencedetect` (ambang -30 dB relatif
-puncak, jeda >= 0,45 dtk, paragraf >= 0,8 dtk; ubah bila VO berisik).
-Langkahnya:
-jangan tulis ulang build(). Bungkus `tl.to/fromTo/set` dengan pemetaan
-posisi linear per adegan `T(t)` dari batas adegan lama (OLD) ke awal
-paragraf VO (NEW, dari silencedetect jeda ≥0,9 dtk; VO bernoise perlu
-ambang −25 dB). Durasi tween tetap; hanya posisinya yang meregang. Transisi
-push-through dihitung langsung di waktu baru (`T(cut)-.9`) supaya tetap
-presisi. Satu berkas VO lebih mudah daripada delapan klip.
+**Retime to VO delivered later** (video is designed without audio first).
+Without FFmpeg: open `scripts/vo-pauses.html`, choose the audio, and copy `SEG` (start of each speech segment), `PARA` (start of each paragraph = scene), and `DUR`; values match `silencedetect` (threshold -30 dB relative to peak, silence ≥0.45 s, paragraph ≥0.8 s; adjust if VO is noisy).
+Do not rewrite `build()`. Wrap `tl.to/fromTo/set` with a linear per-scene position mapping `T(t)` from old scene boundaries (OLD) to new paragraph starts (NEW, from `silencedetect` silence ≥0.9 s; noisy VO may need threshold −25 dB). Tween durations stay unchanged; only their positions stretch. Calculate push-through transitions directly in the new timeline (`T(cut)-.9`) so they remain precise. One VO file is easier than eight clips.
 
-**VO diikat timeline** (kalau ada): `<audio>` per klip + `syncAudio()` di
-loop rAF: bila timeline play dan `t` di dalam rentang klip → `currentTime =
-t - start`, play; bila tidak → pause. Perlu tombol "Mulai" pertama karena
-autoplay. Durasi adegan ikut durasi klip (ukur dulu dengan ffprobe).
+**VO locked to timeline** (when present): one `<audio>` per clip + `syncAudio()` in the rAF loop: if timeline is playing and `t` is within the clip range → `currentTime = t - start`, play; otherwise pause. A first “Start” button is required because of autoplay restrictions. Scene duration follows clip duration (measure with ffprobe first).
 
-## Sumber gambar
+## Image sources
 
-- **Digenerate** (kartun): Higgsfield `gpt_image_2` (1k, medium), prompt
-  satu gaya untuk semua aset ("flat vector, outline coklat tebal, warna
-  hangat, latar putih polos"), lalu `remove_background` → PNG transparan.
-  Generate dalam satu batch supaya gayanya seragam.
-- **Foto asli** (jurnalistik): Wikimedia Commons API
+- **Generated** (cartoon): Higgsfield `gpt_image_2` (1k, medium), use one style prefix for all assets (“flat vector, thick brown outline, warm colors, plain white background”), then `remove_background` → transparent PNG. Generate in one batch for consistency.
+- **Real photos** (journalism): Wikimedia Commons API
   `action=query&generator=search&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1920`
-  → cek `LicenseShortName` (Public domain / CC BY / CC BY-SA), unduh thumb
-  1920 px, tulis kredit di layar. NASA (MODIS/Worldview) dan DVIDS/DoD
-  domain publik. Jangan pakai screenshot berita/TV.
-- Kalau foto lokasi persis tidak ada, pakai foto sejenis dan beri label
-  "ilustrasi" — jangan berpura-pura.
-- **Video pelengkap**: klip 3–8 dtk sebagai layer footage (`techniques.md` §9b) — dari user,
-  stok berlisensi, atau generate lewat MCP bila disetujui (label "ilustrasi/rekonstruksi" pada
-  topik faktual). Klip tetap dibungkus desain adegan: kartu, bingkai, anotasi, angka.
+  → check `LicenseShortName` (Public domain / CC BY / CC BY-SA), download 1920 px thumbnail, and show credit on screen. NASA (MODIS/Worldview) and DVIDS/DoD are public domain. Do not use news/TV screenshots.
+- If an exact location photo is unavailable, use a similar photo and label it “illustration” — never imply it is the exact place.
+- **Supplementary video:** 3–8 s footage layers (see `techniques.md` §9b) — from the user, licensed stock, or generated through MCP with approval (label “illustration/reconstruction” for factual topics). Footage remains inside the scene design: card, frame, annotation, number.
 
-## Entitas yang disebut WAJIB tampil (aturan krusial)
+## Named entities MUST appear (critical rule)
 
-Kegagalan yang umum: nama perusahaan disebut tanpa foto perusahaannya, nama
-penemu disebut tanpa wajahnya, "17 pabrik" tanpa pabriknya, produk disebut
-tanpa kemasannya — penonton tidak bisa mengaitkan kata dengan gambar. Prosedur:
+A common failure: a company is named without showing its photo, an inventor is named without showing their face, “17 factories” without showing factories, or a product is named without showing its packaging — viewers cannot connect the word to the image. Procedure:
 
-1. Dari naskah, tulis **daftar entitas**: orang, perusahaan, gedung/kota,
-   produk/varian, peristiwa. Tiap entitas = satu gambar di adegannya.
-2. Urutan sumber: foto bebas lisensi (Commons/NASA) → foto resmi dari situs
-   produk/artikel (`og:image` halaman, kredit dicantumkan) → foto kiriman
-   user → generate fotoreal berlabel "ilustrasi" hanya untuk tempat/objek
-   generik (pabrik, lini produksi), **tidak pernah** untuk wajah orang nyata.
-3. Foto orang dari komposit/meme (mis. tangkapan layar viral) boleh dipotong
-   dan dihapus latarnya jadi cutout — hasilnya justru cocok dengan gaya
-   kolase. Cantumkan sumbernya.
-4. Kalau semua gagal, tanya user sebelum memakai siluet/placeholder.
+1. From the script, write an **entity list**: people, companies, buildings/cities, products/variants, events. Each entity gets one image in its scene.
+2. Source priority: freely licensed photo (Commons/NASA) → official photo from product/site/article (`og:image` from page, with credit) → user-supplied photo → generated photoreal image labelled “illustration” only for generic places/objects (factory, production line), **never** for real people's faces.
+3. Photos of people from composites/memes (e.g. viral screenshots) may be cropped and background-removed as cutouts — this is actually suitable for collage style. Cite the source.
+4. If all options fail, ask the user before using a silhouette/placeholder.
 
-## Keterbacaan di ponsel (aturan keras)
+## Mobile readability (hard rule)
 
-Keterangan ilustrasi 22 px dan sub-label nama 26 px hampir tidak bisa dibaca,
-apalagi di ponsel. Video 9:16 ditonton di layar ±6 inci,
-dan safe-area scale 0,78 memperkecil semuanya lagi. Ukuran MINIMUM pada
-panggung 1080 px (sebelum safe-scale):
+Illustration captions at 22 px and name sublabels at 26 px are nearly unreadable, especially on phones. A 9:16 video is watched on a ~6-inch screen, and safe-area scale 0.78 makes everything smaller. MINIMUM sizes on a 1080 px stage (before safe-scale):
 
-| jenis teks | minimum |
+| Text type | Minimum |
 |---|---|
-| body copy / keterangan | 44 px |
-| label nama, kicker, tahun | 34 px (sub-label 32 px) |
-| kredit / sumber | 30 px, kontras cukup (opacity ≥ .6) |
-| anotasi tulisan tangan | 48 px |
-| judul | 100 px ke atas |
+| Body copy / caption | 44 px |
+| Name label, kicker, year | 34 px (sub-label 32 px) |
+| Credit / source | 30 px, sufficient contrast (opacity ≥ .6) |
+| Handwritten annotation | 48 px |
+| Title | 100 px and above |
 
-Kalau memakai safe-scale, kalikan 1/0,78 dulu. Tidak ada teks di bawah
-30 px, titik. Kalau ada informasi yang "tidak muat", pecah ke adegan lain
-atau buang — bukan dikecilkan.
+If using safe-scale, multiply by 1/0.78 first. No text below 30 px, period. If information “does not fit,” split it into another scene or remove it — do not shrink it.
 
-## Variasi, bukan pola tetap
+## Variation, not a fixed pattern
 
-Dua kebiasaan yang membuat video terasa "itu-itu saja":
+Two habits make videos feel repetitive:
 
-- **Teks hantu / angka tahun besar**: pilih SATU gaya untuk satu video
-  (outline di satu adegan dan isi di adegan lain terasa tidak
-  konsisten) — dan pastikan terlihat: isi transparan ≥ .18–.25, jangan
-  .08–.12 karena menyatu dengan latar. Gaya lain (outline, blur, terpotong
-  tepi) dipakai di video lain, bukan dicampur dalam satu video.
-- **Lingkaran / anotasi** tidak harus putus-putus. Bergantian: garis utuh
-  tipis, garis warna aksen, garis ganda, kotak sudut, garis bawah tangan,
-  atau tanpa lingkaran sama sekali.
+- **Ghost text / oversized year:** choose ONE style for a whole video (outline in one scene and filled in another feels inconsistent). Ensure visibility: fill opacity ≥ .18–.25, not .08–.12 where it blends into the background. Use other styles (outline, blur, cropped by edge) in other videos, not mixed in one video.
+- **Circles / annotations** do not have to be dashed. Alternate: thin solid line, accent-color line, double line, corner box, hand-drawn underline, or no circle at all.
 
-## Aset harus terasa hidup
+## Assets must feel alive
 
-Ayunan cutout ±10 px selama 2 dtk terlihat statis. Minimum:
-ayunan ±22–28 px dengan durasi 1,3–1,8 dtk (`sine.inOut`, yoyo), ditambah
-putaran kecil ±1,5° dan pertumbuhan skala 1→1,06 pelan sepanjang adegan,
-serta geser x beberapa belas px. Beri fase/durasi berbeda per objek supaya
-tidak serempak. Untuk objek besar (kapal, kota) tambahkan gerak arah
-(berlayar, dorong kamera) dengan `ease:'none'`.
+A cutout swaying ±10 px over 2 s looks static. Minimum: ±22–28 px sway over 1.3–1.8 s (`sine.inOut`, yoyo), plus slight ±1.5° rotation and slow scale growth 1→1.06 over the scene, and horizontal movement by several dozen pixels. Give each object a different phase/duration so they do not move in sync. For large objects (ships, cities), add directional movement (sailing, camera push) with `ease:'none'`.
 
-## Resep kamera kolase: close-up → meluncur → zoom out
+## Collage camera recipe: close-up → glide → zoom out
 
-Prinsip umum ukuran shot untuk semua jenis video ada di `techniques.md` §3b.
-Ini satu resep untuk kolase berteks. Untuk animasi karakter/proses, kamera dapat
-menetap, mengikuti subjek, atau menyusuri sistem setelah reveal awal. Jangan
-memaksakan resep ini pada setiap segmen; gunakan kebutuhan narasi sebagai alasan.
+General shot-size principles for all video types are in `techniques.md` §3b. This is one recipe for text-based collage. For character/process animation, the camera may stay put, follow the subject, or travel through the system after the initial reveal. Do not force this recipe on every segment; narrative needs must justify it.
 
-Resep ini menjawab tiga kegagalan umum: (a) animasi yang hanya
-"elemen masuk, elemen keluar" terasa PPT; (b) setelah kamera zoom out lalu
-mendorong lagi ke catatan, "info lain terpotong"; dan potongan langsung dari
-lebar ke close-up "terkesan tiba-tiba karena latar tiba-tiba zoom in".
+This recipe addresses three common failures: (a) animation that only has “element enters, element exits” feels like PowerPoint; (b) after zooming out, pushing in again toward a note makes “other information get cropped”; and a direct cut from wide to close-up “feels sudden because the background suddenly zooms in.”
 
-- Rig `#world` = kamera: state `C={x,y,z}` (titik fokus dalam koordinat
-  adegan + zoom), diterapkan tiap frame: `transformOrigin:'0 0'; scale:z;
-  x:540-sx*z; y:960-sy*z` dengan (sx,sy) titik fokus setelah safe-scale.
-  Helper `look(at,x,y,z,dur,ease)`; `HOME` = posisi identitas (pusat frame,
-  z 1) — hitung dari safe-scale, bukan asal (540,960).
-- **Pola per adegan**: lahir di close-up aset pertama (z ≈ 1,4, mengendap
-  ke 1,32) → meluncur ke aset kedua sambil ia masuk → zoom out ke HOME saat
-  judul muncul → **diam** di HOME sampai transisi. Tidak ada dorongan lagi
-  setelah zoom out; catatan/rute cukup dianimasikan elemennya.
-- **Transisi = push-through** (bukan jump): 0,9 dtk sebelum cut, elemen lama
-  sudah pergi dan kamera mendorong (`power2.in`) ke titik aset pertama adegan
-  berikutnya; tepat di cut adegan baru lahir di framing itu dan kamera
-  mengendap (`power3.out`). Latar yang kontinu membuat potongan tak terasa.
-  Aset pertama harus sudah masuk ≤ 0,1 dtk setelah cut supaya close-up tidak
-  kosong.
-- **Urutan wajib: zoom out SELESAI dulu, baru teks muncul.** Alasannya:
-  teks yang lahir bersamaan (atau lebih dulu) dengan zoom out "terasa
-  terpotong". Judul, body, label tahun, catatan tangan — semuanya
-  dijadwalkan ≥ 0,1 dtk setelah `home()` selesai. Zoom out dibuat singkat
-  (1,0–1,2 dtk) supaya masih ada waktu baca; kalau tidak muat, buang satu
-  kalimat (kalimat pembuka yang sudah dibawa VO adalah kandidat pertama).
-- Panorama (kota, kapal): pan menyusur 2,5–3 dtk pada z 1,3–1,5, baru ke
-  HOME. Objek yang masuk dari samping "disambut" kamera yang ikut bergerak.
-- Wajib: latar/kertas jauh lebih luas dari frame (`inset:-1400px`) dan
-  vignette DI LUAR rig; jangan tumpuk tween scale lain pada rig (kamera
-  bernapas digantikan koreografi ini).
+- Camera rig `#world` = camera: state `C={x,y,z}` (focus point in scene coordinates + zoom), applied every frame: `transformOrigin:'0 0'; scale:z; x:540-sx*z; y:960-sy*z` with (sx,sy) the focus point after safe-scale. Helper `look(at,x,y,z,dur,ease)`; `HOME` = identity position (frame center, z 1) — calculate from safe-scale, not blindly from (540,960).
+- **Per-scene pattern**: begin close-up on first asset (z ≈ 1.4, settle to 1.32) → glide to second asset as it enters → zoom out to HOME as title appears → HOLD at HOME until transition. No further push after zoom-out; animate the note/route elements instead.
+- **Transition = push-through** (not a jump): 0.9 s before the cut, old elements have already left and camera pushes (`power2.in`) toward the first asset of the next scene; exactly at the cut, the new scene appears in that framing and settles (`power3.out`). A continuous background makes the cut feel seamless. The first asset must enter within ≤0.1 s after the cut so the close-up is not empty.
+- **Required order: finish zooming out FIRST, then show text.** Reason: text appearing during or before zoom-out feels “cropped.” Title, body, year label, handwritten note — schedule all ≥0.1 s after `home()` finishes. Keep zoom-out short (1.0–1.2 s) to leave reading time; if it does not fit, remove a sentence (the opening sentence already carried by VO is the first candidate).
+- Panorama (city, ship): pan across for 2.5–3 s at z 1.3–1.5, then go HOME. Objects entering from the side are “welcomed” by a camera that moves with them.
+- Required: background/paper much larger than frame (`inset:-1400px`) and vignette OUTSIDE the rig; do not stack other scale tweens on the rig (they replace the camera breathing with this choreography).
 
-## Format sosial (IG Reels / TikTok / Shorts)
+## Social formats (IG Reels / TikTok / Shorts)
 
-- **Safe area**: bungkus semua adegan dalam `.safe{transform:scale(.78);
-  transform-origin:50% 45%}` → margin atas ±190 px, bawah ±230 px pada
-  1080×1920 supaya tidak tertutup caption/navigasi. Grid/latar tetap penuh.
-- **Tanpa kontrol**: tidak ada overlay Play maupun slider. R = replay,
-  spasi = pause. `?clean=1` tetap ada untuk render.
-- **Suara harus terdengar sejak awal.** Browser memblokir audio autoplay tanpa
-  gestur (juga di `file://`), dan user menganggap "suara tidak muncul"
-  sebagai bug. Dua lapis:
-  1. Di halaman: coba `vo.play()`; bila berhasil → play dari 0 bersuara.
-  2. Bila ditolak: **JANGAN mulai tanpa suara** — tahan di frame awal dengan
-     petunjuk kecil "ketuk / tekan tombol apa pun", lalu gestur pertama
-     memulai video + suara bersamaan dari 0. (Memutar visual dulu lalu
-     restart saat diketuk terasa seperti suara hilang.)
-  Jangan membuat file peluncur (`.cmd`, `.bat`, skrip shell) untuk memaksa
-  autoplay — deliverable cukup `index.html` (+ `assets/`). Trik
-  play-muted-lalu-unmute juga tidak bekerja: unmute tanpa gestur tetap
-  diblokir.
+- **Safe area:** wrap all scenes in `.safe{transform:scale(.78); transform-origin:50% 45%}` → top margin ~190 px, bottom ~230 px on 1080×1920 so captions/navigation do not cover content. Grid/background remains full size.
+- **No controls:** no Play overlay or slider. R = replay, Space = pause. Keep `?clean=1` for rendering.
+- **Audio must be audible from the start.** Browsers block audio autoplay without a gesture (also on `file://`), and users interpret “no sound” as a bug. Two layers:
+  1. On page load, try `vo.play()`; if successful → play with sound from 0.
+  2. If rejected: **DO NOT start silently** — hold on the opening frame with a small “tap / press any key” hint, then the first gesture starts video + audio together from 0. Playing visuals first and restarting on tap feels like missing audio.
+  Do not create launcher files (`.cmd`, `.bat`, shell scripts) to force autoplay — deliverable is only `index.html` (+ `assets/`). The play-muted-then-unmute trick also fails: unmuting without a gesture is still blocked.
 
-## Fakta
+## Facts
 
-Explainer berita wajib sumber: cari dulu (EIA/lembaga resmi, media besar,
-Wikipedia Current Events untuk tanggal), simpan daftar sumbernya di README
-dan tampilkan ringkasannya di kartu penutup. Angka yang tidak terverifikasi
-tidak ditampilkan — tulis klaim kualitatifnya saja.
+News explainers require sources: research first (EIA/official institutions, major media, Wikipedia Current Events for dates), save the source list in README and show a short version on the closing card. Do not display unverified numbers — use a qualitative claim instead.
 
-## Jebakan yang sudah terjadi
+## Known pitfalls
 
-| Gejala | Sebab | Obat |
+| Symptom | Cause | Fix |
 |---|---|---|
-| Kalimat meluber ke luar frame 9:16 | satu frasa panjang dijadikan satu `.wd` nowrap | pecah per kata |
-| Mockup ponsel menutupi baris ke-3 judul | posisi ponsel dihitung untuk judul 2 baris | ukur tinggi judul asli, ponsel mulai ≥ 60 px di bawahnya |
-| Cutout tetap berwarna padahal diberi grayscale | `blurTween` menimpa `filter` pembungkus | filter warna di `<img>` |
-| Titik merah nyasar sebelum coretan digambar | linecap bulat pada dash length 0 | `opacity:0` sampai `draw` mulai |
-| Latar kanvas WebGL tidak diperlukan | explainer 2D | lewati Three.js; cukup rig `#world` + tint + grain |
+| Sentence overflows 9:16 frame | a long phrase was made one nowrap `.wd` | split it word by word |
+| Phone mockup covers third title line | phone position calculated for a two-line title | measure actual title height; phone starts ≥60 px below |
+| Cutout remains colored despite grayscale | `blurTween` overwrites wrapper `filter` | put color filter on `<img>` |
+| Stray red dot appears before annotation draws | round linecap at zero dash length | `opacity:0` until `draw` starts |
+| WebGL canvas background is unnecessary | 2D explainer | skip Three.js; use `#world` rig + tint + grain |
 
+## Third style: “white catalogue” (photo cutouts on white)
 
-## Gaya ketiga: "katalog putih" (cutout foto di latar putih)
+Characteristics: white background with a fine grid, product cutouts, objects flying past the lens, dashed circles, mixed script + bold italic sans typography. Suitable for product/brand explainers (~60 s, 9:16, no VO) using real colors and photos — not black-and-white, not cartoon.
 
-Ciri gaya: latar putih bergrid tipis, cutout produk, objek terbang melewati
-lensa, lingkaran putus-putus, tipografi script + sans tebal miring.
-Cocok untuk explainer produk atau merek (±60 dtk, 9:16, tanpa VO) dengan warna
-dan foto asli — bukan hitam-putih, bukan kartun.
+- Background `#fff` + 120 px grid `rgba(0,0,0,.07)` faded toward edges (radial mask). No grain, no vignette — clean.
+- **Cutouts** = Commons photos with backgrounds removed (import URL into Higgsfield `media_import_url` → `remove_background`; more reliable than upload + PUT). Two-layer `drop-shadow` (soft distant + thin close).
+- **Supporting props** (chopsticks, globe, noodle blocks) may be generated photorealistically as “studio product photo, isolated on pure white” and background-removed.
+- **Mixed typography** per beat: script (Caveat) for connectors (“see how”, “then…”), 900-weight sans for subject, 900 italic for numbers/claims, wide-spaced mono-ish uppercase kicker, small gray body copy. Entry: script `scale .7→1 back.out`, bold from left with horizontal blur, body line by line.
+- **Dashed circles** around main object: fixed `stroke-dasharray`, reveal with `clip-path: inset()` from left (not dashoffset).
+- **Objects passing the lens** (`pass`): large cutout flies diagonally with constant horizontal blur, 1.2–1.3 s, then disappears — use 1–2 times per scene.
+- SVG world map at ~.16 opacity + red dot + dashed route.
+- Pitfall: tall cutouts (portrait photos) can collide with body copy — calculate height from photo ratio; put body copy ABOVE the map/object if needed.
+- **Evidence elements** (historical-character explainer ~50 s, 9:16, VO): photo card (`.cut.card`: archival photo with 16 px white frame, slight grayscale), typed document (`.doc`: widely tracked Inter title + Plex Mono + red/green `.stamp` slammed down by `slam`), date block (`.stampblk` black/yellow revealed by `block`), handwritten note (`.pnote` Caveat on cream paper), repetition grid (`.grid` + `multiply`), SVG clock with hands tweened using `rotation` + `svgOrigin`. See “One scene = 3–5 accumulating elements.”
+- 9:16: W=1080, H=1920, wrap `#world` in `.safe` (scale .78); scene areas 1080×1920 arranged in the world (1600 px horizontal spacing, 2400–3000 px downward so cutouts from previous scenes are not visible); grid paper is 14000×12500 px to cover all areas.
 
-- Latar `#fff` + grid 120 px `rgba(0,0,0,.07)` yang dipudarkan ke tepi (mask
-  radial). Tanpa grain, tanpa vignette — bersih.
-- **Cutout** = foto Commons yang latarnya dihapus (impor URL ke Higgsfield
-  `media_import_url` → `remove_background`; lebih andal daripada upload +
-  PUT). Bayangan dua lapis `drop-shadow` (jauh lembut + dekat tipis).
-- **Properti pendukung** (sumpit, globe, blok mi) boleh digenerate fotoreal
-  "studio product photo, isolated on pure white" lalu dihapus latarnya.
-- **Tipografi campur** per beat: script (Caveat) untuk penghubung ("lihat
-  bagaimana", "lalu…"), sans 900 untuk subjek, italic 900 untuk angka/klaim,
-  kicker mono-ish uppercase spasi lebar, body copy kecil abu-abu.
-  Masuk: script `scale .7→1 back.out`, bold dari kiri dengan blur horizontal,
-  body per baris.
-- **Lingkaran putus-putus** di sekitar objek utama: `stroke-dasharray` tetap,
-  digambar dengan `clip-path: inset()` dari kiri (bukan dashoffset).
-- **Objek lewat lensa** (`pass`): cutout besar terbang diagonal dengan blur
-  horizontal konstan, 1.2–1.3 dtk, lalu hilang — dipakai 1–2× per adegan.
-- Peta dunia SVG opacity ~.16 + titik merah + garis putus rute.
-- Jebakan: cutout tinggi (foto potret) mudah menabrak body copy — hitung
-  tinggi dari rasio foto; taruh body copy DI ATAS peta/objek bila perlu.
-- **Elemen bukti** (explainer tokoh sejarah ±50 dtk, 9:16, VO): kartu foto
-  (`.cut.card`: foto arsip berbingkai putih 16 px, grayscale ringan),
-  dokumen ketik (`.doc`: judul Inter spasi lebar + Plex Mono + stempel
-  `.stamp` merah/hijau yang dihentak `slam`), blok tanggal (`.stampblk`
-  hitam/kuning disingkap `block`), catatan tangan (`.pnote` Caveat di
-  kertas krem), grid pengulangan (`.grid` + `multiply`), jam SVG dengan
-  jarum yang di-tween `rotation` + `svgOrigin`. Lihat bagian "Satu adegan =
-  3–5 elemen".
-- 9:16: W=1080, H=1920, bungkus `#world` dalam `.safe` (scale .78);
-  area adegan 1080×1920 disusun di dunia (jarak 1600 px mendatar, 2400–3000
-  px menurun agar sisa cutout adegan sebelumnya tidak ikut terlihat), kertas
-  grid dibuat 14000×12500 px supaya semua area tertutup.
+## Fourth style: “vintage sketchbook” (sepia engraving on aged paper)
 
+Used for a historical explainer (steam engine, 64 s, 9:16, silent).
 
-## Gaya keempat: "buku sketsa vintage" (ukiran sepia di kertas tua)
+- Generate all images in one batch with the same prompt prefix:
+  “Vintage 19th-century copperplate engraving illustration, fine sepia ink cross-hatching, etching style … isolated on a plain white background, no text, no border”. For historical portraits: “engraved portrait … bust inside an oval” — specify era/profession, not the person's name, then add their name as an on-screen label and credit it as “engraving-style illustration.”
+- Remove backgrounds, then place cutouts with `mix-blend-mode:multiply` over a paper texture (also generated, 9:16) so the ink appears to soak into the paper; shadows only for large objects.
+- Typography: bold display serif (Playfair Display 900) + italic Garamond for connecting phrases + spaced small-caps (Cinzel) for year/name labels; rust-colored handwritten annotations; transparent gold highlighter.
+- Large year as an outline “ghost” at the top, “Place · Year” label below — a timeline without a timeline line.
+- Generator rate limit (max 4 concurrent jobs): submit background removal in batches of 3–4.
 
-Dipakai untuk explainer sejarah (mesin uap, 64 dtk, 9:16, tanpa suara).
+## Fifth style: “continuous action” — one subject that never stops
 
-- Semua gambar digenerate satu batch dengan prefiks prompt yang sama:
-  "Vintage 19th-century copperplate engraving illustration, fine sepia ink
-  cross-hatching, etching style … isolated on a plain white background, no
-  text, no border". Potret tokoh sejarah: "engraved portrait … bust inside an
-  oval" — sebut era/profesi, bukan nama, lalu beri label nama di layar dan
-  kredit "ilustrasi gaya ukiran".
-- Latar dihapus (remove background) lalu cutout dipasang dengan
-  `mix-blend-mode:multiply` di atas tekstur kertas (juga digenerate, 9:16)
-  supaya tinta "meresap" ke kertas; bayangan hanya untuk objek besar.
-- Tipografi: serif display tebal (Playfair Display 900) + italic Garamond
-  untuk kalimat penghubung + small-caps berspasi (Cinzel) untuk label tahun/
-  nama; anotasi tulisan tangan warna karat; highlighter emas transparan.
-- Tahun besar sebagai "ghost" outline di atas, label "Tempat · Tahun" di
-  bawahnya — ini linimasa tanpa garis linimasa.
-- Rate limit generator (maks 4 job bersamaan): kirim remove-background
-  bertahap 3–4 sekaligus.
+A remedy for explainers that “feel like PowerPoint slides” even though the camera is choreographed. Example pattern: high-speed sports explainer (flat illustration, 16:9): all facts are delivered WITHOUT stopping the action. It can be 100% procedural SVG drawn in JS (no generated images) — that is what gives it an After Effects motion-graphics feel.
 
+Principles (order matters):
 
-## Gaya kelima: "aksi kontinu" — satu subjek yang tidak pernah berhenti
+1. **One hero from second 0 to the end.** The main subject (athlete, train, motorcycle, courier) never leaves the frame. The WORLD around it changes, not the subject. If there are 10 scenes, the hero appears in all 10.
+2. **Always moving.** Background flows (2–3 parallax layers, looping), with speed lines, sparks/dust/smoke particles; the subject itself sways subtly. Not one second is completely still — even while a large number is being read.
+3. **Numbers are stage props, not overlays.** A large number stands inside the world (behind the subject, with parallax depth), then the subject CROSSES IN FRONT OF IT and sweeps it away. Changing numbers (35 → 43) rotate like an odometer in place, not fade in/out.
+4. **Change viewpoint, keep the subject centered.** Side → front (head-on) → angled through a turn (rotate the whole world 8–15°) → overhead (top-down). A viewpoint change marks a new scene; no cut required.
+5. **Palette change = tempo change.** When the story intensifies (speed, danger), change the background color in 0.3 s + motion blur; keep the subject. Return to the original palette when the pace slows.
+6. **Comparisons stay inside the same world** (comparison number stands in background, comparison object travels in another lane), not split into panels — splitting the screen feels templated and stops the world.
+7. **Only two text levels:** large number + world label. No subtitles (see “Defaults that are often misunderstood”); no kicker/body/badge.
 
-Obat untuk explainer yang "terasa slide PPT" walau kameranya sudah
-berkoreografi. Contoh polanya: explainer olahraga kecepatan tinggi (ilustrasi
-flat, 16:9): semua fakta disampaikan TANPA menghentikan aksinya. Bisa 100 %
-vektor SVG yang digambar prosedural di JS (tanpa gambar generate) — justru
-itu yang memberi rasa motion graphic After Effects.
+Technical recipe (HTML + GSAP):
 
-Prinsip (urutan penting):
+- Hero = several PNG layers (body, head/helmet, vehicle, shadow) inside one `#hero` so each part can sway independently (`yoyo` ±6–10 px with different periods) + nudge `#hero` ±25 px.
+- Background = 2–3 wide strips (`width:300%`) looped on `x` (`repeat:-1`, `ease:'none'`); rear layer moves at half the front-layer speed. Change “location” by replacing strip content while it is outside the frame.
+- World numbers: elements in `.deep` layer (scale .9, moving at ¾ of foreground speed), so the foreground subject occludes them while passing. Odometer: two stacked `<span>` elements in `overflow:hidden`, tween `y`.
+- Viewpoint change: prepare 2–3 hero image sets (side/front/top) generated in one batch with identical style; whip for 0.25 s (directional motion blur + 60 px shift), then the next set is already moving.
+- Turn: rotate entire `#world` 8–15° over 1.5 s; subject leans slightly more (lead by 3–5°).
+- Palette: all colors through CSS variables; tween `--bg`, `--ink` with GSAP (no `registerPlugin` needed; tween an object then `style.setProperty`).
+- World objects get `t0` (enter) and `t1` (remove) so a mountain/portal already “passed through” is not still drawn in front of the subject.
+- Hiding a view with `visibility:hidden` does NOT hide child SVG elements that have their own `visibility="visible"` attribute — the child attribute overrides the parent, so an object “bleeds” into another view (map marker appears over side-view train and looks blurred because the old view still has a filter). To show a child, REMOVE its attribute (`removeAttribute('visibility')`); do not set it to 'visible'.
+- Floating buildings/platforms: use only canopy + thin posts, with no wall behind the subject and no platform floor in front of the wheels. Put windowed walls in the rear layer and platform floor in the foreground layer to cover the bogies.
+- SVG groups scaled/rotated around their local (0,0) point (approaching train, leaning subject): write the `transform` attribute directly (`translate(x y) scale(s)`), do not use `gsap.set` — GSAP `transformOrigin` is measured from the element's bounding box and `svgOrigin` from global coordinates, so the object jumps or disappears when small.
+- Text sizes still follow “Mobile readability.”
 
-1. **Satu pahlawan, dari detik 0 sampai akhir.** Subjek utama (atlet, kereta,
-   motor, kurir) tidak pernah keluar frame. Yang berganti adalah DUNIA di
-   sekitarnya, bukan subjeknya. Kalau ada 10 adegan, pahlawan hadir di 10-nya.
-2. **Selalu bergerak.** Latar mengalir (parallax 2–3 lapis, looping), ada
-   garis kecepatan, percikan/debu/asap partikel, subjek sendiri bergoyang
-   halus. Tidak ada satu detik pun yang diam total — bahkan saat angka besar
-   sedang dibaca.
-3. **Angka adalah properti panggung, bukan overlay.** Angka besar berdiri di
-   dalam dunia (di belakang subjek, dengan kedalaman parallax), lalu subjek
-   MELINTAS DI DEPANNYA dan menyapu angka itu keluar. Angka yang berubah
-   (35 → 43) berputar seperti odometer di tempat, bukan fade in/out.
-4. **Sudut pandang berganti, subjek tetap di tengah.** Samping → depan
-   (head-on) → miring mengikuti tikungan (seluruh dunia di-rotate 8–15°) →
-   atas (top-down). Pergantian sudut = pergantian adegan; tidak perlu cut.
-5. **Perubahan palet = perubahan tempo.** Saat cerita naik (kecepatan,
-   bahaya), latar berganti warna dalam 0,3 dtk + blur gerak; subjek tetap.
-   Kembali ke palet awal saat tempo turun.
-6. **Perbandingan tetap di dalam dunia yang sama** (angka pembanding
-   berdiri di latar, objek pembanding lewat di jalur lain), bukan layar
-   dibelah jadi panel — membelah layar terasa "template" dan menghentikan
-   dunia.
-7. **Teks hanya dua tingkat: angka besar + label dunia.** Tanpa subtitle
-   (lihat "Default yang sering salah dikira"); tidak ada kicker/body/badge.
+**Viewpoint MUST change.** “Subject from the side + text” from beginning to end feels static and monotonous even if the background flows and camera moves. Rule: no three consecutive scenes with the same angle, and each new fact should ideally have its own “instrument.” Proven viewpoint catalogue (all vector, all from the same rig):
 
-Resep teknis (HTML + GSAP):
-
-- Pahlawan = beberapa lapisan PNG (badan, kepala/helm, kendaraan, bayangan)
-  dalam satu `#hero` supaya tiap bagian bisa punya goyangan sendiri
-  (`yoyo` ±6–10 px dengan periode berbeda) + `#hero` di-nudge ±25 px.
-- Latar = 2–3 strip lebar (`width:300%`) yang di-`x` looping
-  (`repeat:-1`, `ease:'none'`); kecepatan lapisan belakang ½ dari depan.
-  Ganti "tempat" dengan mengganti isi strip saat berada di luar frame.
-- Angka dunia: elemen di lapisan `.deep` (skala .9, gerak ¾ kecepatan
-  latar depan) sehingga subjek yang di depan menutupinya saat melintas.
-  Odometer: dua `<span>` bertumpuk dalam `overflow:hidden`, tween `y`.
-- Ganti sudut: siapkan 2–3 set gambar pahlawan (samping/depan/atas) yang
-  digenerate satu batch dengan gaya sama; saat ganti, whip 0,25 dtk
-  (blur gerak arah + geser 60 px) lalu set berikutnya sudah bergerak.
-- Tikungan: `rotate` seluruh `#world` 8–15° selama 1,5 dtk, subjek ikut
-  miring sedikit lebih banyak (lead 3–5°).
-- Palet: semua warna lewat CSS variable; tween `--bg`, `--ink` dengan gsap
-  (registerPlugin tidak perlu; tween objek lalu `style.setProperty`).
-- Objek dunia diberi `t0` (masuk) dan `t1` (dibuang) supaya gunung/portal
-  yang sudah "ditembus" tidak tetap tergambar di depan subjek.
-- Menyembunyikan satu view dengan `visibility:hidden` TIDAK menyembunyikan
-  anak SVG yang punya atribut `visibility="visible"` sendiri — atribut anak
-  mengalahkan induk, objeknya "tembus" ke view lain (penanda peta muncul di
-  atas kereta samping, dan tampak blur karena view lama masih ber-filter).
-  Untuk menampilkan anak, HAPUS atributnya (`removeAttribute('visibility')`),
-  jangan set 'visible'.
-- Bangunan/peron yang "melayang": kanopi + tiang tipis saja tanpa dinding di
-  belakang subjek dan lantai di depan roda. Beri dinding berjendela di lapisan
-  belakang dan lantai peron di lapisan depan yang menutup bogie.
-- Grup SVG yang diskalakan/diputar dari titik (0,0) lokalnya (kereta yang
-  mendekat, subjek yang miring): tulis atribut `transform` langsung
-  (`translate(x y) scale(s)`), jangan `gsap.set` — `transformOrigin` GSAP
-  diukur dari kotak pembatas elemen dan `svgOrigin` dari koordinat global,
-  sehingga objek melompat atau hilang saat kecil.
-- Ukuran teks tetap mengikuti aturan "Keterbacaan di ponsel".
-
-**Sudut pandang WAJIB berganti.** "Subjek dari samping + teks" dari awal
-sampai akhir terasa statis dan monoton walau latar mengalir dan kamera
-bergerak. Aturan: tidak ada tiga adegan berturut-turut dengan
-sudut yang sama, dan tiap fakta baru idealnya dapat "instrumen" sendiri.
-Katalog sudut yang sudah terbukti (semua vektor, semua dari rig yang sama):
-
-| Fakta | Sudut / instrumen |
+| Fact | Viewpoint / instrument |
 |---|---|
-| pembuka & penutup | samping (jangkar visual — hanya di sini subjek boleh "hanya lewat") |
-| kecepatan | kabin pengemudi: jarum speedometer menyapu + angka digital ikut, rel mengalir di kaca depan |
-| rute / jarak / titik henti | simulasi peta: rute tergambar, penanda berjalan, titik pop, kamera zoom awal → seluruh rute |
-| medan / terowongan / tanjakan | profil ketinggian (grafik kontur), rute memotong bukit, terowongan sebagai segmen berongga, yang terpanjang disorot lalu di-zoom |
-| perbandingan waktu | balapan di peta: tiga penanda berangkat bersamaan di jalurnya masing-masing, satu jam tempuh berjalan, pemenang tiba saat yang lain baru ¼ jalan — bukan panel |
-| jumlah / kapasitas | interior: lorong kabin perspektif, deretan kursi menyala berurutan, jendela dengan pemandangan mengalir |
-| kedekatan / skala | tampak depan: subjek mendekat dari titik hilang sampai memenuhi frame |
+| Opening & ending | side view (visual anchor — only here may the subject simply pass through) |
+| Speed | driver's cabin: speedometer needle sweeps + digital number changes; track flows through windshield |
+| Route / distance / stops | map simulation: route draws, marker moves, points pop, camera zooms from start → entire route |
+| Terrain / tunnel / slope | elevation profile (contour graph), route cuts through hill, tunnel is a hollow segment; longest is highlighted then zoomed |
+| Time comparison | map race: three markers start simultaneously in their own lanes, one travel clock runs; winner arrives while others are only ¼ through — no panels |
+| Quantity / capacity | interior: perspective cabin aisle, rows of seats illuminate in sequence, scenery flows past windows |
+| Proximity / scale | front view: subject approaches from vanishing point until it fills the frame |
 
-Urutan yang enak: samping → kabin → peta → profil → balapan peta → depan →
-interior → samping. Tiap view = satu `<div class="view">` berisi SVG
-sendiri, diganti dengan whip (blur + geser 0,3 dtk); render tiap view tetap
-fungsi murni dari waktu & jarak dunia yang sama, jadi sinkron VO tidak
-terganggu saat view diganti.
+A good sequence: side → cabin → map → profile → map race → front → interior → side. Each view = one `<div class="view">` with its own SVG, swapped with a whip (blur + 0.3 s shift); each view remains a pure function of the same world time/distance, so VO sync is unaffected by switching views.
 
-Pemecah monotoni paling murah kalau hanya sempat satu: **simulasi peta
-rute**. Peta vektor bergaya (garis pantai, sungai, waduk, ikon gunung, jalan
-tol tipis, blob kota, kompas + skala), rute digambar dengan
-`stroke-dasharray = panjang` dan `dashoffset` mengikuti progres; penanda
-subjek bergerak lewat `getPointAtLength` dan diputar mengikuti tangen;
-stasiun/titik "pop" (scale 0→1 dengan sedikit overshoot) saat progres
-melewati fraksi panjangnya; kamera peta mulai zoom 2–2,5× di titik awal,
-mengikuti penanda, lalu melonggar ke seluruh rute (`translate(pusat)
-scale(z) translate(-cx -cy)` dihitung dari progres). Angka total (jarak,
-waktu) muncul setelah zoom out. Tanpa ini, "subjek + teks" dari awal
-sampai akhir tetap terasa statis walau latar mengalir.
+Cheapest way to break monotony if there is time for only one: **route-map simulation**. A stylised vector map (coastline, river, reservoir, mountain icons, thin highway, city blobs, compass + scale); route drawn with `stroke-dasharray = length` and `dashoffset` following progress; subject marker moves via `getPointAtLength` and rotates along the tangent; stations/points pop (scale 0→1 with slight overshoot) as progress passes their path fraction; map camera starts zoomed 2–2.5× at the starting point, follows the marker, then widens to the full route (`translate(center) scale(z) translate(-cx -cy)` calculated from progress). Total figures (distance, time) appear after zoom-out. Without this, “subject + text” from start to finish still feels static even with a flowing background.
 
-Kamera samping juga harus "bernapas": rangkaian keyframe
-`[t, zoom, cx, cy]` (dorong masuk 1,06–1,12× pada momen penting: angka
-besar, portal terowongan, kedatangan) + osilasi ±0,6 % lambat, diterapkan
-pada satu `<g>` pembungkus isi SVG — bukan pada teks HTML yang menempel di
-kamera.
+Side camera must also “breathe”: keyframe sequence `[t, zoom, cx, cy]` (push in 1.06–1.12× at important moments: large number, tunnel portal, arrival) + slow ±0.6% oscillation, applied to one wrapper `<g>` around SVG contents — not to HTML text attached to the camera.
 
-Jebakan: kalau pahlawan berganti gambar tiap adegan (pose baru, warna baru),
-efek "satu subjek" hilang — jaga siluet, warna, dan posisi di frame. Dan
-jangan hentikan latar untuk membaca teks; perlambat ke 40 % saja.
+Pitfall: if the hero changes image every scene (new pose, new colors), the “one subject” effect is lost — preserve silhouette, colors, and screen position. And do not stop the background for text reading; slow it to 40% instead.
+
