@@ -1,174 +1,116 @@
-# Kartun panggung — explainer kartun edukasi flat, satu panggung per adegan
+# Stage cartoon — flat educational cartoon explainer, one stage per scene
 
-Gaya keenam explainer. Angka acuannya dari dua jenis video: cerita kartun ±40 dtk
-dengan satu tokoh di lima lingkungan, dan explainer ±80 dtk (7 panggung, 2 tokoh,
-tanpa caption). Kegagalan yang umum dicatat di bawah karena model mudah yakin
-hasilnya sudah benar.
+The sixth explainer style. Reference figures come from two video types: a ~40-second cartoon story with one character across five environments, and an ~80-second explainer (7 stages, 2 characters, no captions). Common failures are documented below because models can easily be confident that an incorrect result is already right.
 
-**Definisi.** Tiap adegan adalah *panggung* sendiri seukuran frame (1920×1080 +
-overscan), digambar vektor, hidup penuh (≥10 benda bergerak), punya kamera sendiri.
-Kamera hanya bergerak **di dalam** panggung (zoom 1,08–1,95, tidak pernah wide).
-Antar panggung: **cut**, atau geser 96 px / 72 px dengan blur ≤10 px. VO membawa
-kalimat; gambar membawa makna; **tidak ada caption**.
+**Definition.** Each scene is its own *stage*, approximately frame-sized (1920×1080 plus overscan), drawn in vector, fully alive (≥10 moving objects), and equipped with its own camera. The camera moves only **within** the stage (zoom 1.08–1.95, never wide). Between stages: **cut**, or slide by 96 px / 72 px with blur ≤10 px. VO carries the sentence; the image carries the meaning; **no captions**.
 
-Bedakan dari mode lain di skill ini:
+Distinguish this from other modes in this skill:
 
-| | Kartun kolase (`starter-explainer-kartun`) | Kartun panggung (`starter-explainer-panggung`) |
+| | Collage cartoon (`starter-explainer-kartun`) | Stage cartoon (`starter-explainer-panggung`) |
 |---|---|---|
-| Dunia | satu kertas besar berisi cutout diam | banyak panggung, tiap panggung satu frame |
-| Gerak utama | kamera menyusuri aset diam | isi panggung beraksi; kamera menemani |
-| Pergantian adegan | push-through kamera | cut / geser 96 px |
-| Latar | kertas krem + grain + noda | flat cerah, tanpa tekstur |
-| Teks | kalimat + pill highlighter | nol caption; label diegetik saja |
-| Aset | ilustrasi generate → cutout | vektor digambar + kepala raster bersendi |
+| World | one large sheet containing static cutouts | multiple stages, each one frame |
+| Main movement | camera travels across static assets | stage contents act; camera follows |
+| Scene change | camera push-through | cut / 96 px slide |
+| Background | cream paper + grain + stains | bright flat colors, no texture |
+| Text | sentence + highlighter pill | no captions; diegetic labels only |
+| Assets | generated illustration → cutout | hand-drawn vectors + jointed raster heads |
 
-## Hukum 1 — Satu panggung per adegan, kamera tidak pernah wide
+## Law 1 — One stage per scene; camera is never wide
 
-Rencana kamera proyek acuan: 1,95 → 1,08 · 1,65 → 1,14 → 1,18 · 1,90 → 1,12 → 1,36 ·
-1,45 → 1,57 → 1,17. **Tidak ada satu pun di bawah 1,08.** Karakter di close-up
-mengisi ~55–65 % tinggi frame, di wide masih ~35 %.
+Reference-project camera plan: 1.95 → 1.08 · 1.65 → 1.14 → 1.18 · 1.90 → 1.12 → 1.36 · 1.45 → 1.57 → 1.17. **None is below 1.08.** Characters in close-up fill ~55–65% of frame height; even in wide shots they remain ~35%.
 
-Kegagalan nyata: dunia dibangun sebagai satu peta raksasa (20.000 px) yang
-dijelajahi kamera dengan zoom 0,2–0,7. Semua bergerak, tapi separuh video jadi
-miniatur — rumah sebesar ibu jari, tanah kosong 60 % layar. Itu tetap terasa
-"slide dengan gambar kecil di tengah". Perbaikannya bukan tambal sulam: dunia
-harus dipecah jadi panggung-panggung seukuran frame.
+A real failure: the world was built as one giant map (20,000 px) explored by a camera at zoom 0.2–0.7. Everything moved, but half the video looked like a miniature — houses the size of a thumb, 60% empty ground. It still felt like a “slide with a small picture in the middle.” The fix is not a patch: split the world into frame-sized stages.
 
-Pola kamera per panggung: **tahan 0,45–0,7 dtk → satu gerak per beat VO → tahan.**
-Gerak yang sah: push-in ke objek (1,12 → 1,45), tilt ke atap / ke bawah tanah
-dalam panggung yang sengaja dibuat lebih tinggi dari frame, mengikuti subjek
-(lompatan: tinggi kamera mengikuti busur, framing longgar di udara). Zoom
-diinterpolasi logaritmik supaya terasa rata.
+Camera pattern per stage: **hold 0.45–0.7 s → one movement per VO beat → hold.** Valid movements: push in toward an object (1.12 → 1.45), tilt toward a roof / underground within a stage deliberately built taller than the frame, or follow a subject (for a jump, the camera follows the arc, with loose framing while airborne). Interpolate zoom logarithmically for an even feel.
 
-## Hukum 2 — Kontinu di dalam panggung, cut di antaranya
+## Law 2 — Continuous within a stage; cut between stages
 
-Kalimat VO berganti ≠ panggung berganti. Selama hubungan ruang/sebab-akibatnya
-masih membantu penonton, tetap di panggung yang sama dan ubah **aksinya**:
-dinding terangkat memperlihatkan rak, jarum meter naik, lampu hijau menyala,
-tanaman tumbuh berurutan. Pindah panggung hanya saat lokasi, skala, atau cara
-menjelaskan memang berganti. Proyek acuan: 39,6 dtk = 5 panggung; 81 dtk = 7.
+A change in VO sentence does not mean a change of stage. As long as the spatial or causal relationship still helps the viewer, stay on the same stage and change the **action**: a wall lifts to reveal shelves, a meter needle rises, a green light turns on, plants grow in sequence. Change stages only when the location, scale, or explanatory approach genuinely changes. Reference projects: 39.6 s = 5 stages; 81 s = 7.
 
-Transisi beraksen hanya pada perpindahan tempat yang sungguh-sungguh (2 dari 6
-pergantian di proyek acuan), sisanya cut langsung. Angka yang terbukti:
+Accented transitions are used only for genuine location changes (2 of 6 transitions in the reference project); the rest are direct cuts. Proven values:
 
 ```
-keluar  0,28 dtk  offset = -d · q²        (q = 0→1)
+exit    0.28 s  offset = -d · q²        (q = 0→1)
 cut
-masuk   0,42 dtk  offset = +d · (1-q)³
-d = 96 px horizontal atau 72 px vertikal, blur ≤ 10 px pada kontainer,
-TANPA scale bump, TANPA garis-garis sapuan tambahan.
+enter   0.42 s  offset = +d · (1-q)³
+d = 96 px horizontal or 72 px vertical, blur ≤ 10 px on the container,
+NO scale bump, NO additional wipe lines.
 ```
 
-Offset diterapkan ke rig kamera panggung, bukan dengan menggeser frame yang
-sudah di-crop. Jangan terbang lintas dunia 3 detik (naik ke langit, menyelam ke
-bawah tanah, zoom keluar) — itu pola "tahan → pan jauh sambil zoom → cut → ulangi"
-yang melelahkan.
+Apply the offset to the stage camera rig, not by shifting an already-cropped frame. Do not fly across the world for 3 seconds (rise into the sky, dive underground, zoom out) — that is the tiring “hold → long pan while zooming → cut → repeat” pattern.
 
-Cut antar panggung **bukan** pelanggaran "Larangan struktural #1" di SKILL.md
-selama tiap panggung hidup (isinya beraksi). Yang dilarang adalah gambar diam
-yang di-fade.
+Cuts between stages do **not** violate “Structural prohibition #1” in SKILL.md as long as each stage is alive (its contents are acting). What is prohibited is a static image that is faded in.
 
-## Hukum 3 — Tiap panggung ≥10 benda yang bergerak
+## Law 3 — At least 10 moving objects per stage
 
-Bukan hiasan: tiap benda menjelaskan tempat, kegiatan, atau hubungan. Contoh
-yang terbukti: kipas berputar (`t·100°`), jarum meter bergoyang, lampu status
-berdenyut, tetes air merambat **mengikuti jalur pipa** (parametrik
-`getPointAtLength`, bukan dash-offset), riak sungai bergeser, asap/uap naik
-dengan opacity berkeyframe, debu tertiup, burung melintas, jemuran bergoyang,
-daun pohon bernapas, ayam berjalan dengan kaki bergerak, lampu rak menyala
-berurutan lalu berkedip acak-deterministik, tanaman tumbuh lalu layu, retakan
-menjalar (stroke-dashoffset), lapisan tanah menumpuk, muka air turun.
+These are not decorations: each object explains a place, activity, or relationship. Proven examples: rotating fan (`t·100°`), wobbling meter needle, pulsing status light, water droplets travelling **along a pipe path** (parametric `getPointAtLength`, not dash-offset), shifting river ripples, smoke/steam rising with keyframed opacity, windblown dust, passing birds, swaying laundry, breathing tree leaves, walking chicken with moving legs, shelf lights switching on in sequence then blinking deterministically at random, plants growing then wilting, spreading cracks (stroke-dashoffset), accumulating soil layers, falling water level.
 
-Partikel: **satu tween gerak + satu tween opacity berkeyframe**
-(`keyframes:{opacity:[0,.9,.9,0]}`), keduanya `repeat:-1`. Dua tween opacity
-tak-hingga pada elemen yang sama saling menimpa — uapnya tidak pernah muncul.
+Particles: **one movement tween + one keyframed opacity tween** (`keyframes:{opacity:[0,.9,.9,0]}`), both `repeat:-1`. Two infinite opacity tweens on the same element overwrite each other — the steam never appears.
 
-## Hukum 4 — Rig sendi, bukan gambar utuh
+## Law 4 — Jointed rig, not a whole-body image
 
-Gambar utuh tidak punya sendi. Hierarki yang terbukti (koordinat lokal, kaki di y=0):
+A whole-body image has no joints. Proven hierarchy (local coordinates, feet at y=0):
 
 ```
-root (pelvis di 0,-214)
-├─ thigh_L/R  translate(±26,-214)   paha 118 → lutut di +102
-│  └─ shin     translate(0,102)     betis 108 → mata kaki di +96
+root (pelvis at 0,-214)
+├─ thigh_L/R  translate(±26,-214)   thigh 118 → knee at +102
+│  └─ shin     translate(0,102)     calf 108 → ankle at +96
 │     └─ foot  translate(0,96)
-└─ torso       translate(0,-214)    badan -152..+8, leher -178..-138
-   ├─ arm_R    translate(50,-126)   lengan atas 98 → siku +78    (digambar SEBELUM badan)
-   │  └─ fore  translate(0,78)      lengan bawah 90 → pergelangan +74
+└─ torso       translate(0,-214)    body -152..+8, neck -178..-138
+   ├─ arm_R    translate(50,-126)   upper arm 98 → elbow +78  (drawn BEFORE body)
+   │  └─ fore  translate(0,78)      forearm 90 → wrist +74
    │     └─ hand translate(0,74)
-   ├─ arm_L    (sama, -50; digambar SESUDAH badan)
-   └─ head     translate(0,-160)    dagu di sendi leher, overlap 14 px ke leher
+   ├─ arm_L    (same, -50; drawn AFTER body)
+   └─ head     translate(0,-160)    chin at neck joint, overlaps neck by 14 px
 ```
 
-Idle yang membuat tokoh hidup tanpa "melakukan" apa-apa:
-badan `±1,1° / 1,7 dtk`, kepala `±1,7° / 2,3 dtk`, lengan `±1–1,5° / 1,9 dtk`,
-**kedip tiap ≈3,5 dtk selama 0,13 dtk** (offset per tokoh supaya tidak serempak).
-Jalan: `step = sin(t·8)`; paha `step·15°`, betis `max(0,step)·18°`, badan
-naik-turun `|step|·3–4 px`, **bayangan elips di kaki ikut bergeser**. Lompat: paha,
-betis, lengan, bayangan (mengecil di udara) semua fungsi satu kurva `jump(t)`.
-Aksi kecil di tiap kalimat: menunjuk (lengan atas 6° → -72° dalam 0,7 dtk),
-melambai, menimba (lengan -62°/-10° yoyo 0,42 dtk + engkol `+=180°`), mengipas
-wajah (lengan bawah -40° ↔ -70°, 0,35 dtk).
+Idle motion that makes a character feel alive without “doing” anything:
+body `±1.1° / 1.7 s`, head `±1.7° / 2.3 s`, arms `±1–1.5° / 1.9 s`,
+**blink every ≈3.5 s for 0.13 s** (offset per character so they do not blink together).
+Walking: `step = sin(t·8)`; thigh `step·15°`, calf `max(0,step)·18°`, body
+bobs up and down by `|step|·3–4 px`, and the **elliptical foot shadow shifts too**.
+Jumping: thighs, calves, arms, and shadow (shrinking in the air) are all functions of one `jump(t)` curve.
+Small actions for each sentence: point (upper arm 6° → -72° in 0.7 s), wave, draw water (arm -62°/-10° yoyo over 0.42 s + crank `+=180°`), fan face (forearm -40° ↔ -70°, 0.35 s).
 
-Ekspresi = tukar gambar kepala (senang / cemas / kaget), bukan morph. Kedip =
-gambar kepala kedua dengan mata tertutup, opacity 0 → 1 → 0.
+Expression = swap the head image (happy / worried / surprised), not morphing. Blink = a second head image with closed eyes, opacity 0 → 1 → 0.
 
-Bayangan kaki: elips `rx ≈ 72·skala, ry 16, opacity .13`, digambar **sebelum**
-tokoh, ikut bergerak saat jalan.
+Foot shadow: ellipse `rx ≈ 72·scale, ry 16, opacity .13`, drawn **before**
+the character, and moves while walking.
 
-## Hukum 5 — Transform ditulis manual; GSAP tidak boleh menyentuh sendi
+## Law 5 — Write transforms manually; GSAP must not control joints
 
-Dua jebakan yang paling sering terjadi:
+Two recurring traps:
 
-1. **`transformOrigin` GSAP pada SVG relatif ke bounding box**, dan bbox grup
-   berubah saat anaknya bergerak. Akibatnya bahu, leher, poros kipas, kaki ayam
-   — semuanya berputar di titik yang bergeser: kepala terlihat lepas, baling-baling
-   melayang keluar dari porosnya, kaki tertinggal di belakang badan.
-2. **Tween `x`/`y` GSAP pada grup yang sudah punya `translate(...)` menimpa
-   translate itu** (nilai absolut, bukan tambahan). Tiang listrik lenyap, awan
-   tidak pernah pindah.
+1. **GSAP `transformOrigin` on SVG is relative to the bounding box**, and a group’s bounding box changes when its children move. As a result, shoulders, necks, fan axles, chicken legs — everything rotates around a shifting point: the head appears detached, fan blades float away from the axle, and feet lag behind the body.
+2. **GSAP `x`/`y` tweens on a group that already has `translate(...)` overwrite that translation** (absolute value, not an addition). Power poles disappear; clouds never move.
 
-Solusi (pola null-per-sendi): tiap sendi punya proxy `{tx,ty,x,y,r,sx,sy}` dan
-atribut `transform` ditulis sendiri —
+Solution (null-per-joint pattern): each joint has a proxy `{tx,ty,x,y,r,sx,sy}` and writes its own `transform` attribute —
 
 ```js
 function J(el,tx=0,ty=0){const j={el,tx,ty,x:0,y:0,r:0,sx:1,sy:1,
   apply(){el.setAttribute('transform',
     `translate(${j.tx+j.x},${j.ty+j.y}) rotate(${j.r}) scale(${j.sx},${j.sy})`);}};
-  j.apply();return j;}
-tl.to(j,{r:-62,duration:.42,onUpdate:j.apply},at);     // sumbu putar = titik asal lokal
+  j.apply();return j;
+}
+tl.to(j,{r:-62,duration:.42,onUpdate:j.apply},at); // rotation axis = local origin
 ```
 
-Aturan turunannya: grup **penempatan** (`translate`) dan grup **yang
-dianimasikan** selalu dua elemen berbeda. GSAP boleh langsung menyentuh
-`opacity`, `attr`, dan `x/y` pada elemen **tanpa** transform (rect/circle
-dengan `x/cx`), atau `scaleX/scaleY` pada elemen tunggal (bbox-nya tetap).
+Derived rule: the **placement** group (`translate`) and the **animated** group must always be two different elements. GSAP may directly animate `opacity`, `attr`, and `x/y` on elements **without** a transform (rect/circle with `x/cx`), or `scaleX/scaleY` on a single element (whose bounding box remains fixed).
 
-## Hukum 6 — Nol caption, teks hanya diegetik
+## Law 6 — No captions; text is diegetic only
 
-Proyek acuan tidak punya satu pun kalimat di layar. Teks yang ada adalah bagian
-dunia: papan "AIRLOCK", tabung "O2", plat "PUSAT DATA", papan "DIJUAL". Kalimat
-VO tidak ditulis ulang di layar — kalau penonton butuh membaca, gambarnya yang
-belum menjelaskan. Kalimat sorotan + pill highlighter milik mode kolase, bukan
-mode ini.
+The reference project has no sentences on screen. Existing text belongs to the world: an “AIRLOCK” sign, an “O2” cylinder, a “DATA CENTER” plate, a “FOR SALE” sign. VO sentences are not rewritten on screen — if the viewer needs to read, the image has not explained enough. Highlighted sentences and highlighter pills belong to collage mode, not this mode.
 
-## Hukum 7 — Palet cerah flat; bukan kertas, bukan grain
+## Law 7 — Bright flat palette; no paper, no grain
 
-Kertas krem + grain + noda air adalah kulit *kartun kolase* — di mode ini
-terlihat vintage dan salah. Yang terbukti: langit gradien pucat
-(`#BFDDE3 → #F6EFDD` atau `#EDB095 → #F8D8AD`), tanah `#D88560`/`#E6D5AC`, krem
-`#FFF3DC`, navy `#345867`, teal `#237C80`, mint `#8DD3C3`, emas `#F4BC52`, koral
-`#E0714F`. Flat fill, tanpa outline, tanpa tekstur, tanpa vignette. Bayangan hanya
-elips kontak di tanah dan sisi gelap bangunan 0,86–0,9× warna dasar. Pilih palet
-dari tema tetap berlaku (Hukum #3 SKILL.md) — yang dikunci di sini hanya
-**tanpa tekstur**.
+Cream paper + grain + water stains are the skin of *collage cartoon* — they look vintage and wrong in this mode. Proven palette: pale sky gradients
+(`#BFDDE3 → #F6EFDD` or `#EDB095 → #F8D8AD`), ground `#D88560`/`#E6D5AC`, cream `#FFF3DC`, navy `#345867`, teal `#237C80`, mint `#8DD3C3`, gold `#F4BC52`, coral `#E0714F`. Flat fill, no outlines, no texture, no vignette. Shadows are limited to contact ellipses on the ground and building side faces at 0.86–0.9× the base color. Choosing a palette from the fixed theme still applies (Law #3 in SKILL.md) — the only thing locked here is **no texture**.
 
-## Karakter: kepala raster + tubuh vektor
+## Character: raster head + vector body
 
-Pipeline yang terbukti (identitas boleh dari foto user, boleh anonim):
+Proven pipeline (identity can come from the user’s photo or be anonymous):
 
-1. **Generate hanya KEPALA** (satu gambar, latar transparan). Prompt yang
-   berhasil (tanpa menyebut merek apa pun):
+1. **Generate only the HEAD** (one image, transparent background). Successful prompt (without naming any brand):
    > ONE isolated front-facing cartoon HEAD, centered, generous margin. No body,
    > no neck below the jaw, no shoulders, no text. VERY MINIMAL flat 2D
    > educational-cartoon style: broad softly rounded head, simple small ears,
@@ -177,45 +119,19 @@ Pipeline yang terbukti (identitas boleh dari foto user, boleh anonim):
    > eyebrow strokes, nose omitted, mouth a tiny curved smile line. Flat fills,
    > ~3 colors, no gradients, no outlines, no shading. A clean silhouette for a
    > cutout animation puppet.
-   Tambahkan ciri identitas (warna kulit, model rambut, kacamata, hijab polos
-   satu warna) sebagai kalimat terpisah.
-2. **Ekspresi & kedip dibuat lokal** — `scripts/kepala-ekspresi.py`: deteksi dua
-   pupil (komponen gelap hampir persegi di tengah wajah) dan mulut (komponen
-   lebar-tipis di bawahnya), lalu gambar ulang: kedip = elips kulit + garis
-   lengkung; cemas = mulut cekung; kaget = lingkaran. Menghasilkan
-   `<nama>-{senang,cemas,kaget}[-kedip].png` + `kepala-meta.json` (bbox, pupil,
-   warna kulit). Tidak ada generate ulang untuk ekspresi.
-3. **Tubuh digambar vektor** dengan hierarki Hukum 4; kepala ditempel di sendi
-   leher dengan `<image>` yang dagunya (bawah bbox) tepat di (0,0) dan overlap
-   14 px ke leher. Lebar kepala ≈ 150 px pada badan selebar 130 px.
-4. Semua variasi kostum (baju, celana, gaun) lewat warna & path tubuh; kepala
-   yang sama dipakai ulang. Master yang disetujui dibekukan.
+   Add identity traits (skin tone, hairstyle, glasses, plain single-color hijab) as separate sentences.
+2. **Create expressions and blinking locally** — `scripts/kepala-ekspresi.py`: detect two pupils (dark, nearly square components near the center of the face) and the mouth (a wide, thin component below them), then redraw: blink = skin-colored ellipse + curved line; worried = concave mouth; surprised = circle. Outputs `<name>-{senang,cemas,kaget}[-kedip].png` + `kepala-meta.json` (bbox, pupils, skin color). Do not regenerate for expressions.
+3. **Draw the body in vector** using the hierarchy in Law 4; attach the head at the neck joint with an `<image>` whose chin (bottom of bbox) is exactly at (0,0) and overlaps the neck by 14 px. Head width ≈150 px on a 130 px-wide body.
+4. All costume variations (shirts, trousers, dresses) use body colors and paths; reuse the same head. Freeze the approved master.
 
-Tanpa akses generate: `character()` di starter punya kepala vektor sederhana
-(lingkaran kulit, siluet rambut, dua titik mata, garis mulut) — cukup untuk
-gaya ini.
+Without image generation access: `character()` in the starter has a simple vector head (skin circle, hair silhouette, two dot eyes, mouth line) — sufficient for this style.
 
-## Panggung yang terbukti untuk cerita "proses & dampak"
+## Proven stages for a “process & impact” story
 
-Halaman rumah (tokoh + ponsel, balon respons, sinyal terbang) · eksterior mesin
-besar (push-in → dinding terangkat → isi menyala → tilt ke atap) · pabrik tepi
-sungai (dua arah aliran + panah lingkaran) · menara & langit (panggung tinggi:
-tilt mengikuti uap ke awan, hujan, angin) · sumur & penampang tanah (permukaan
-di y≈520, lapisan menumpuk, akuifer, pipa penyedot berlabel) · tanah kering &
-kemarau (matahari naik, retakan, tanaman layu, tokoh mengipas) · peta petak sawah
-(grid terisi air berurutan, pita hujan bergeser) · kembali ke panggung
-sebelumnya dengan kamera lebih dekat sebagai penutup.
+Home yard (character + phone, response bubble, flying signal) · exterior of a large machine (push-in → wall lifts → interior lights up → tilt toward roof) · riverside factory (two-way flow + circular arrows) · tower and sky (tall stage: tilt following steam toward clouds, rain, wind) · well and soil cross-section (surface at y≈520, layers accumulate, aquifer, labelled suction pipe) · dry land and drought (sun rises, cracks spread, plants wilt, character fans face) · rice-field plot map (grid fills with water in sequence, rain ribbon shifts) · return to a previous stage with a closer camera as the ending.
 
-Skala tinggi karakter ≈ 520 px pada skala 1 (kepala 186 + badan). Panggung
-dengan bawah tanah: tinggi tokoh 0,85 dan lapisan ≤ 440 px supaya kepala dan
-akuifer muat satu frame pada zoom 1,08.
+Character height ≈520 px at scale 1 (head 186 + body). For an underground stage: character height 0.85 and layers ≤440 px so the head and aquifer fit in one frame at zoom 1.08.
 
-## Verifikasi
+## Verification
 
-Potret 20–24 detik kunci (`scripts/snap.mjs`) → lembar kontak 4 kolom, lalu
-nilai dengan mata: **ada frame yang wide?** kepala/menara terpotong? tokoh
-"lepas" di sendi? benda yang seharusnya muncul tidak ada (tanda tween menimpa
-translate)? Untuk sekuens kontinu, render GIF 8 fps satu panggung penuh —
-bukan montase — untuk membuktikan tidak ada patahan. Selain itu cek mekanis:
-`grep` tidak ada `transformOrigin:'0px 0px'` / `rotation:` pada sendi, dan tidak
-ada `tl.to(<grup ber-translate>,{x|y})`.
+Capture key portraits at 20–24 seconds (`scripts/snap.mjs`) → 4-column contact sheet, then inspect visually: **is any frame wide?** Are heads/towers clipped? Do characters look “detached” at joints? Are expected objects missing (a sign that a tween overwrote a translation)? For a continuous sequence, render a GIF at 8 fps for one complete stage — not a montage — to prove there are no breaks. Also run mechanical checks: `grep` should find no `transformOrigin:'0px 0px'` / `rotation:` on joints, and no `tl.to(<translated-group>,{x|y})`.
