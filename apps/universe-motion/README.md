@@ -2,7 +2,7 @@
 
 **AI-assisted motion graphics toolkit** for cinematic promos, openers, kinetic typography, product demos and explainers.
 
-Universe Motion is the motion-graphics module inside [Universe Creator Studio](https://github.com/azhariazmi/universe-creator-studio). It is built on the open-source [Bang Motion](https://github.com/bangtutorial/bang-motion) project by Bang Tutorial.
+Universe Motion is the motion-graphics module inside [Universe Creator Studio](https://github.com/azhariazmi/universe-creator-studio).
 
 ## What it provides
 
@@ -29,21 +29,15 @@ The HTML deliverables are designed to play in a browser without requiring `npm i
 - `references/` — design principles, animation techniques and production workflows.
 - `assets/` — reusable HTML starter projects.
 - `scripts/` — optional preview, capture, voice-over and export utilities.
-- `LICENSE` — original MIT licence notice.
+- `LICENSE` and `THIRD_PARTY_NOTICES.md` — licence and required notices.
 
-## Language
+## Languages
 
-The intended interface and project documentation languages are **English (default)** and **Bahasa Melayu**. The imported upstream skill and reference documents currently retain their original wording in places; bilingual localisation is still in progress. Do not assume every source document has been translated yet.
+The intended project documentation languages are **English (default)** and **Bahasa Melayu**. Localisation is in progress; some imported technical documents may still contain their original wording.
 
-## Attribution and licence
+## Licence and notices
 
-This module includes material adapted from **Bang Motion** by **Bang Tutorial**.
-
-- Original repository: https://github.com/bangtutorial/bang-motion
-- Original author: Bang Tutorial — https://youtube.com/bangtutorial
-- Licence: MIT. The original copyright and permission notice is retained in `LICENSE`.
-
-Original upstream material remains attributed to its author. Universe Creator Studio changes and additions are maintained separately; they do not replace the original attribution.
+Universe Motion includes third-party open-source material. Required copyright and licence notices are retained in `LICENSE` and `THIRD_PARTY_NOTICES.md`. Product branding and the user-facing identity remain **Universe Motion**.
 
 ## Current status
 
